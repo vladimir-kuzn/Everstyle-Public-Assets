@@ -15,8 +15,8 @@
       "url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "changes": {
-      "en_us": "Adapted the original Spilit to Bedrock Geometry 1.12.0. Removed the two-unit-high stand, lowered the floating spirit by two Blockbench model units, and scaled all three spirit cubes and their rotation pivots to 85% (outer width 7.65 units vs. 8-unit Minecraft head). Preserved the original UV mapping, texture, emissive map, and four-second IDLE animation. Uses the Everstyle single-pass Spilit material as before.",
-      "ru_ru": "Оригинальный Spilit перенесён в Bedrock Geometry 1.12.0. Убрана подставка высотой 2 единицы; парящий питомец опущен на 2 единицы модели Blockbench, три куба духа и точки вращения уменьшены до 85% (внешняя ширина 7,65 единицы против 8 у головы игрока). Сохранены исходные UV, текстура, emissive-карта и четырёхсекундная анимация IDLE. Используется прежний однопроходный материал Everstyle для Spilit."
+      "en_us": "Adapted the original Spilit to Bedrock Geometry 1.12.0. Removed the two-unit-high stand, lowered the floating spirit by two Blockbench model units, and scaled all three spirit cubes and their rotation pivots to 85% (outer width 7.65 units vs. 8-unit Minecraft head). Preserved the original UV mapping, texture, emissive map, and four-second IDLE animation. Uses the Everstyle single-pass Spilit material as before. Added amber, emerald, violet, rose and crimson colour variants by recolouring the base and emission textures together; original pixel layout, alpha values and neutral details are preserved.",
+      "ru_ru": "Оригинальный Spilit перенесён в Bedrock Geometry 1.12.0. Убрана подставка высотой 2 единицы; парящий питомец опущен на 2 единицы модели Blockbench, три куба духа и точки вращения уменьшены до 85% (внешняя ширина 7,65 единицы против 8 у головы игрока). Сохранены исходные UV, текстура, emissive-карта и четырёхсекундная анимация IDLE. Используется прежний однопроходный материал Everstyle для Spilit. Добавлены янтарный, изумрудный, фиолетовый, розовый и багровый цветовые варианты с согласованной перекраской основной текстуры и emissive-карты; расположение пикселей, альфа-каналы и нейтральные детали сохранены."
     }
   },
   "resources": {
@@ -35,6 +35,46 @@
     "emissive.png": {
       "path": "SPILIT/emissive.png",
       "hash": "9a14ba664be6ab171699b9406fcb8e5a67db94ef675c60ba8960c0ad817c49e2"
+    },
+    "variants/amber/texture.png": {
+      "path": "SPILIT/variants/amber/texture.png",
+      "hash": "321ce9c3e4251463bc600e6b9bc651b13a74d39f3552fd3b695effc5874e9ea5"
+    },
+    "variants/amber/emissive.png": {
+      "path": "SPILIT/variants/amber/emissive.png",
+      "hash": "4ee730c138c9e2eb0073baedbf23a2b7f46cf31403848308099163276fe96e8c"
+    },
+    "variants/emerald/texture.png": {
+      "path": "SPILIT/variants/emerald/texture.png",
+      "hash": "9a180d0ce2b0c44db18ce3b06a3f065f679c28213ce04e8800fed71fe5e7dd08"
+    },
+    "variants/emerald/emissive.png": {
+      "path": "SPILIT/variants/emerald/emissive.png",
+      "hash": "c74a2f4fe86e0b29c66a08c804ecf852a067d39d090f6d769209caa078a54962"
+    },
+    "variants/violet/texture.png": {
+      "path": "SPILIT/variants/violet/texture.png",
+      "hash": "fd6257e78b84e6a9933a65438d59febb2a6341dc6d2dd7795f0241afb60e8bff"
+    },
+    "variants/violet/emissive.png": {
+      "path": "SPILIT/variants/violet/emissive.png",
+      "hash": "3a44761fbc5cc34b6f18ea11cadc46bcfcd6c13e9fb4e86122c6bffd6fd32f4c"
+    },
+    "variants/rose/texture.png": {
+      "path": "SPILIT/variants/rose/texture.png",
+      "hash": "b6e4ea8f0fa08612cba8d64485dd273605e655261e7d5eac1a2a3068b61932b2"
+    },
+    "variants/rose/emissive.png": {
+      "path": "SPILIT/variants/rose/emissive.png",
+      "hash": "44bb07b60ea6fb3c878736ec1d69590b9b705c78b9ca58817840518619179d9c"
+    },
+    "variants/crimson/texture.png": {
+      "path": "SPILIT/variants/crimson/texture.png",
+      "hash": "6099c821c3ff93a7eacbded70ade888504b3a0dda4c7188cc818854336a47930"
+    },
+    "variants/crimson/emissive.png": {
+      "path": "SPILIT/variants/crimson/emissive.png",
+      "hash": "f4f4a70b335ac39baf3ba1ccdc138b7179472ff89c080d788316d3d956af65de"
     }
   }
 }
