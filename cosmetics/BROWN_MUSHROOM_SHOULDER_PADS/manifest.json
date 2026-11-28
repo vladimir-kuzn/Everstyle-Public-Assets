@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "BROWN_MUSHROOM_SHOULDER_PADS",
+  "slot": "SHOULDERS",
+  "names": {
+    "en_us": "Brown Mushroom Shoulder Pads",
+    "ru_ru": "Коричневые грибные наплечники"
+  },
+  "category": "SHOULDERS",
+  "attribution": {
+    "original_name": "Brown Mushroom Shoulder Pads (Cosmetic)",
+    "creator": "polyjo",
+    "source_url": "https://blockbenchworkshop.com/model/polyjo/brown-mushroom-shoulder-pads-cosmetic",
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "settings": [
+    {
+      "type": "ARMOR_HANDLING",
+      "id": "BROWN_MUSHROOM_SHOULDER_PADS",
+      "enabled": true,
+      "data": {
+        "arms": true
+      }
+    }
+  ]
+}

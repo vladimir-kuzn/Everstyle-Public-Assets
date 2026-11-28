@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "BROWN_MUSHROOM_BOXING_GLOVES",
+  "slot": "ARMS",
+  "names": {
+    "en_us": "Brown Mushroom Boxing Gloves",
+    "ru_ru": "Коричневые грибные боксёрские перчатки"
+  },
+  "category": "ARMS",
+  "attribution": {
+    "original_name": "Brown Mushroom Boxing Gloves (Cosmetic)",
+    "creator": "polyjo",
+    "source_url": "https://blockbenchworkshop.com/model/polyjo/brown-mushroom-boxing-gloves-cosmetic",
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "settings": [
+    {
+      "type": "ARMOR_HANDLING",
+      "id": "BROWN_MUSHROOM_BOXING_GLOVES",
+      "enabled": true,
+      "data": {
+        "arms": true
+      }
+    }
+  ]
+}

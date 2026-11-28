@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "ARCHEOLOGY_GOGGLES_RAISED",
+  "slot": "FACE",
+  "names": {
+    "en_us": "Archaeology Goggles (Raised)",
+    "ru_ru": "Очки археолога (на лбу)"
+  },
+  "category": "FACE",
+  "attribution": {
+    "original_name": "Archeology Goggle",
+    "creator": "fukuda1320",
+    "source_url": "https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle",
+    "license": {
+      "id": "CC-BY-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle as a raised-goggles variant.",
+      "ru_ru": "Адаптировано для Everstyle в виде варианта с поднятыми очками."
+    }
+  },
+  "settings": [
+    {
+      "type": "POSITION_RANGE",
+      "id": "UNUSED",
+      "enabled": true,
+      "data": {
+        "y_min": -2.0,
+        "y_max": 2.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "SPILIT",
+  "slot": "PET",
+  "names": {
+    "en_us": "Spilit",
+    "ru_ru": "Спилит"
+  },
+  "category": "PETS",
+  "attribution": {
+    "original_name": "Spilit",
+    "creator": "fukuda1320",
+    "source_url": "https://blockbenchworkshop.com/model/fukuda1320/spilit",
+    "license": {
+      "id": "CC-BY-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted the original Spilit to Bedrock Geometry 1.12.0. Removed the two-unit-high stand, lowered the floating spirit by two Blockbench model units, and scaled all three spirit cubes and their rotation pivots to 85% (outer width 7.65 units vs. 8-unit Minecraft head). Preserved the original UV mapping, texture, emissive map, and four-second IDLE animation. Uses the Everstyle single-pass Spilit material as before. Added amber, emerald, violet, rose and crimson colour variants by recolouring the base and emission textures together; original pixel layout, alpha values and neutral details are preserved. The original blue colour is now an explicit variant; the violet variant is no longer distributed in this collection.",
+      "ru_ru": "Оригинальный Spilit перенесён в Bedrock Geometry 1.12.0. Убрана подставка высотой 2 единицы; парящий питомец опущен на 2 единицы модели Blockbench, три куба духа и точки вращения уменьшены до 85% (внешняя ширина 7,65 единицы против 8 у головы игрока). Сохранены исходные UV, текстура, emissive-карта и четырёхсекундная анимация IDLE. Используется прежний однопроходный материал Everstyle для Spilit. Добавлены янтарный, изумрудный, фиолетовый, розовый и багровый цветовые варианты с согласованной перекраской основной текстуры и emissive-карты; расположение пикселей, альфа-каналы и нейтральные детали сохранены. Оригинальный синий цвет выделен в отдельный вариант; фиолетовый вариант больше не распространяется в этой коллекции."
+    }
+  },
+  "variants": [
+    {
+      "id": "blue",
+      "color": "#71B8E3"
+    },
+    {
+      "id": "amber",
+      "color": "#E3C271"
+    },
+    {
+      "id": "crimson",
+      "color": "#E37C71"
+    },
+    {
+      "id": "emerald",
+      "color": "#71E39E"
+    },
+    {
+      "id": "rose",
+      "color": "#E371A5"
+    }
+  ]
+}

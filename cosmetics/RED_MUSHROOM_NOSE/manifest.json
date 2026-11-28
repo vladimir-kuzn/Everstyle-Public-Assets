@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "RED_MUSHROOM_NOSE",
+  "slot": "FACE",
+  "names": {
+    "en_us": "Red Mushroom Nose",
+    "ru_ru": "Красный грибной нос"
+  },
+  "category": "FACE",
+  "attribution": {
+    "original_name": "Red Mushroom Nose (Cosmetic)",
+    "creator": "polyjo",
+    "source_url": "https://blockbenchworkshop.com/model/polyjo/red-mushroom-nose-cosmetic",
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "settings": [
+    {
+      "type": "POSITION_RANGE",
+      "id": "UNUSED",
+      "enabled": true,
+      "data": {
+        "y_min": -1.0,
+        "y_max": 2.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "SMALL_END_CRYSTAL",
+  "slot": "PET",
+  "names": {
+    "en_us": "Small End Crystal",
+    "ru_ru": "Маленький кристалл Энда"
+  },
+  "category": "PETS",
+  "attribution": {
+    "original_name": "Small End Crystal",
+    "creator": "notsluggas",
+    "source_url": "https://blockbenchworkshop.com/model/notsluggas/small-end-crystal",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted the source crystal into a head-mounted PET without its pedestal. Corrected the 64-to-128 UV atlas mapping and recentered all three crystal cubes on their shared pivot; added a gentler 12-second seamless vanilla-inspired idle with three nested rotations and vertical bobbing. Original PNG is unchanged.",
+      "ru_ru": "Модель адаптирована как PET над головой игрока без подставки. Исправлено соответствие UV (исходные координаты 64×64 и фактический PNG 128×128), все три куба точно центрированы на общей оси вращения. Добавлена плавная 12-секундная циклическая IDLE-анимация с тремя вложенными вращениями и парением. Исходный PNG сохранён без изменений."
+    }
+  }
+}

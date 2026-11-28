@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "NIGHTFALL_BOW",
+  "slot": "BACK",
+  "names": {
+    "en_us": "Nightfall Bow",
+    "ru_ru": "Сумеречный лук"
+  },
+  "category": "BACK",
+  "attribution": {
+    "original_name": "Nightfall Bow",
+    "creator": "yair",
+    "source_url": "https://blockbenchworkshop.com/model/yair/nightfall-bow",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  }
+}

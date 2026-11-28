@@ -114,7 +114,7 @@ def main() -> int:
     args = parser.parse_args()
 
     items = []
-    for manifest in sorted((ROOT / 'cosmetics').glob('*/*.json')):
+    for manifest in sorted((ROOT / 'cosmetics').glob('*/manifest.json')):
         data = json.loads(manifest.read_text(encoding='utf-8'))
         items.append((manifest.relative_to(ROOT), data))
         if not isinstance(data.get('attribution'), dict):

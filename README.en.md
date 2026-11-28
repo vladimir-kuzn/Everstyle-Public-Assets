@@ -10,21 +10,21 @@ This repository contains **assets**, not the mod's source code, a Minecraft reso
 
 ## Contents
 
-| Type | Categories | Count |
+| Type | Equipment slots | Count |
 | --- | --- | ---: |
 | Cosmetics | `ARMS`, `BACK`, `FACE`, `FULL_BODY`, `HAT`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP` | 24 |
+| Emotes | — | 0 |
 
 ## Repository layout
 
 ```text
 cosmetics/
-  HAT/
-    WOVEN_STRAW_HAT.json         # Asset manifest
-    WOVEN_STRAW_HAT/
-      geometry.steve.json        # Bedrock Geometry
-      texture.png
-      skin_mask.steve.png
-      settings.json
+  WOVEN_STRAW_HAT/
+    manifest.json               # Asset manifest
+    geometry.steve.json         # Bedrock Geometry
+    texture.png
+    skin_mask.steve.png
+emotes/                         # No published emotes yet
 docs/
   ASSET_FORMAT.md                # Asset format documentation (Russian)
   ASSET_FORMAT.en.md
@@ -33,18 +33,22 @@ tools/
   generate_provenance.py        # Bilingual attribution register generator
 ```
 
-Each item has a JSON manifest alongside a resource directory with the same name. The manifest defines the identifier, equipment slot, localized names, resource paths, and SHA-256 checksums. **Paths in `resources` are relative to the manifest's directory.**
+Each item lives in its own directory with a `manifest.json`. The manifest contains the schema version, identifier, equipment slot, and localized names; public cosmetics also require a category and attribution. The loader discovers resources by their canonical names; no resource paths or checksums need to be listed.
 
 See the [asset format documentation](docs/ASSET_FORMAT.en.md).
+
+## Installation
+
+Copy the `cosmetics/` and `emotes/` directories from the repository root into `config/everstyle/collection/` in your Minecraft instance with Everstyle installed. Create an empty `emotes/` directory if the archive omits it. Documentation and tools are not needed. Press "Refresh" in the mod's wardrobe.
 
 ## Resource formats
 
 - **Bedrock Geometry `1.12.0`** — `geometry.steve.json` and, when needed, `geometry.alex.json`.
 - **Bedrock Animation `1.8.0`** — `animations.json`.
 - **PNG** — textures, skin masks, and other images.
-- **JSON** — manifests and optional `settings.json` configuration files.
+- **JSON** — manifests with optional settings and variants.
 
-Not every item uses every resource type. Its manifest determines the exact file set.
+Bedrock Particle JSON `1.10.0` and OGG sounds are also supported. Not every item uses every resource type; the loader discovers them by canonical filenames.
 
 ## Validate the collection
 
@@ -54,7 +58,7 @@ Requires Python 3.10 or newer; no third-party dependencies.
 python3 tools/validate_collection.py
 ```
 
-The validator checks JSON syntax, identifiers, equipment slots, attribution and license fields, relative paths, resource existence, and SHA-256 hashes. Unreferenced files are warnings. GitHub Actions runs the same command.
+By default the validator checks both collection branches (`cosmetics/` and `emotes/`), manifest schema, identifiers, slots, categories, resource layout, and published cosmetic attribution. GitHub Actions runs the same command.
 
 After updating author or license metadata, regenerate both attribution registers:
 
@@ -66,11 +70,11 @@ CI also checks that both generated files are current (`python3 tools/generate_pr
 
 ## Contributing assets
 
-1. Choose the appropriate equipment slot under `cosmetics/<SLOT>/`.
-2. Add a JSON manifest and its matching resource directory.
-3. Record relative resource paths and SHA-256 hashes of the actual file bytes.
+1. Create a directory at `cosmetics/<ID>/` or `emotes/<ID>/`.
+2. Add `manifest.json` with an identifier matching the directory name and the appropriate slot.
+3. Place resources under their canonical filenames as described in the format documentation.
 4. Test the item in Blockbench and Everstyle, including Steve and Alex models where applicable.
-5. Fill in the manifest `attribution` field (creator, original work, source, license, and changes).
+5. For published cosmetics, fill in `category` and the manifest `attribution` field (creator, original work, source, license, and changes).
 6. Regenerate the [asset provenance register](ASSET_PROVENANCE.en.md), run the validator, and open a pull request.
 
 Read [CONTRIBUTING.en.md](CONTRIBUTING.en.md) for submission requirements.

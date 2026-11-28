@@ -13,33 +13,19 @@ Contributions are welcome **only for assets that contributors have the right to 
 
 ## File organization
 
-- Cosmetic manifest: `cosmetics/<SLOT>/<ASSET_ID>.json`.
-- Resource directory: `cosmetics/<SLOT>/<ASSET_ID>/`.
-- Prefer stable `UPPER_SNAKE_CASE` IDs.
-- Do not rename published IDs without planning compatibility and migration.
-- Include the manifest and required resources in the same pull request.
+- Cosmetic manifest: `cosmetics/<ID>/manifest.json`; emote manifest: `emotes/<ID>/manifest.json`.
+- Store all item resources inside its directory under canonical filenames.
+- Prefer stable `UPPER_SNAKE_CASE` IDs. Asset IDs and variant names match `[A-Za-z0-9][A-Za-z0-9_-]{0,127}` and are case-sensitive.
+- IDs are globally unique across both branches; the directory name exactly matches `id`.
+- Do not rename published IDs: saved outfits and emote wheels use them.
+- Published cosmetics require `category` and `attribution`, even though the mod allows an omitted category.
+- Include the manifest and required resources in the same pull request. Symbolic links are forbidden.
 
 See the [asset format documentation](docs/ASSET_FORMAT.en.md) for field and resource conventions.
 
-## SHA-256 and validation
+## Validation
 
-The SHA-256 in `resources` hashes the **original file bytes**, not parsed or reformatted JSON. Even a whitespace change alters the digest.
-
-macOS:
-
-```bash
-shasum -a 256 cosmetics/HAT/WOVEN_STRAW_HAT/texture.png
-```
-
-Linux:
-
-```bash
-sha256sum cosmetics/HAT/WOVEN_STRAW_HAT/texture.png
-```
-
-Update the corresponding `resources[*].hash` after changing a resource file.
-
-Validate the cosmetics and refresh the automatically generated attribution registers:
+Checksums are not needed: resources are discovered by their canonical filenames. Validate both collection branches and refresh the automatically generated cosmetic attribution registers:
 
 ```bash
 python3 tools/validate_collection.py

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "MUSHROOM_BACK",
+  "slot": "BACK",
+  "names": {
+    "en_us": "Shelf Mushrooms",
+    "ru_ru": "Грибы на спине"
+  },
+  "category": "BACK",
+  "attribution": {
+    "original_name": "The Shelf Mushroom Backwear (Cosmetic)",
+    "creator": "polyjo",
+    "source_url": "https://blockbenchworkshop.com/model/polyjo/mushroom-back",
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  }
+}

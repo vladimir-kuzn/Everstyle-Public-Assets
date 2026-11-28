@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "RED_MUSHROOM_BOOTS",
+  "slot": "SHOES",
+  "names": {
+    "en_us": "Red Mushroom Boots",
+    "ru_ru": "Красные грибные ботинки"
+  },
+  "category": "SHOES",
+  "attribution": {
+    "original_name": "Red Mushroom Boots (Cosmetics)",
+    "creator": "polyjo",
+    "source_url": "https://blockbenchworkshop.com/model/polyjo/red-mushroom-boots-cosmetics",
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "settings": [
+    {
+      "type": "ARMOR_HANDLING",
+      "id": "RED_MUSHROOM_BOOTS",
+      "enabled": true,
+      "data": {
+        "legs": true
+      }
+    }
+  ]
+}

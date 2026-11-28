@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "ARCHEOLOGY_GOGGLES",
+  "slot": "FACE",
+  "names": {
+    "en_us": "Archaeology Goggles",
+    "ru_ru": "Очки археолога"
+  },
+  "category": "FACE",
+  "attribution": {
+    "original_name": "Archeology Goggle",
+    "creator": "fukuda1320",
+    "source_url": "https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle",
+    "license": {
+      "id": "CC-BY-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "settings": [
+    {
+      "type": "POSITION_RANGE",
+      "id": "UNUSED",
+      "enabled": true,
+      "data": {
+        "y_min": -2.0,
+        "y_max": 2.0
+      }
+    }
+  ]
+}

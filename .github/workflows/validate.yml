@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Test collection validator
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+
       - name: Validate collection
         run: python3 tools/validate_collection.py
 

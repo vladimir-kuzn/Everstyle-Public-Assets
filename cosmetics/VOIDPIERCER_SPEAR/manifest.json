@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "VOIDPIERCER_SPEAR",
+  "slot": "BACK",
+  "names": {
+    "en_us": "Voidpiercer Spear",
+    "ru_ru": "Пронзающее пустоту копье"
+  },
+  "category": "BACK",
+  "attribution": {
+    "original_name": "Voidpiercer Spear",
+    "creator": "yair",
+    "source_url": "https://blockbenchworkshop.com/model/yair/voidpiercer-spear",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  }
+}
