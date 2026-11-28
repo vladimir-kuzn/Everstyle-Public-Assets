@@ -1,0 +1,156 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.battlemage_hat",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4.5,
+				"visible_bounds_offset": [0, 1.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"side": "LEFT"
+				},
+				{
+					"name": "head",
+					"pivot": [0, 24, 0],
+					"parent": "root"
+				},
+				{
+					"name": "armorHead",
+					"parent": "head",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "bone",
+					"parent": "armorHead",
+					"pivot": [0, 29.5, -0.8],
+					"rotation": [-7.5, 0, 0],
+					"cubes": [
+						{
+							"origin": [-4, 29.5, -5.4],
+							"size": [8, 10, 8.6],
+							"inflate": 0.5,
+							"uv": [0, 30]
+						},
+						{
+							"origin": [-4.1, 30.6, -5.8],
+							"size": [8.2, 4, 9.7],
+							"inflate": 0.5,
+							"uv": [70, 106]
+						}
+					]
+				},
+				{
+					"name": "hat",
+					"parent": "bone",
+					"pivot": [0, 29.5, -0.8],
+					"rotation": [17.5, 0, 0],
+					"cubes": [
+						{
+							"origin": [-4.1, 29.6, -4.8],
+							"size": [8.2, 1.9, 9.4],
+							"inflate": 0.51,
+							"uv": [32, 38]
+						},
+						{
+							"origin": [-5.1, 31.6, -5.9],
+							"size": [10.2, 1, 11.5],
+							"uv": [0, 18]
+						}
+					]
+				},
+				{
+					"name": "hat_rot_01",
+					"parent": "hat",
+					"pivot": [0, 29.5, -0.8],
+					"rotation": [0, -45, 0],
+					"cubes": [
+						{
+							"origin": [-8, 29.9, -8.8],
+							"size": [17, 2, 17],
+							"uv": [0, 96]
+						}
+					]
+				},
+				{
+					"name": "__root",
+					"pivot": [0, 0, 0],
+					"side": "RIGHT"
+				},
+				{
+					"name": "__head",
+					"pivot": [0, 24, 0],
+					"parent": "__root"
+				},
+				{
+					"name": "reflected_armorHead",
+					"parent": "__head",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "reflected_bone",
+					"parent": "reflected_armorHead",
+					"pivot": [0, 29.5, -0.8],
+					"rotation": [-7.5, 0, 0],
+					"cubes": [
+						{
+							"origin": [-4, 29.5, -5.4],
+							"size": [8, 10, 8.6],
+							"inflate": 0.5,
+							"uv": [0, 30],
+							"mirror": true
+						},
+						{
+							"origin": [-4.1, 30.6, -5.8],
+							"size": [8.2, 4, 9.7],
+							"inflate": 0.5,
+							"uv": [70, 106],
+							"mirror": true
+						}
+					]
+				},
+				{
+					"name": "reflected_hat",
+					"parent": "reflected_bone",
+					"pivot": [0, 29.5, -0.8],
+					"rotation": [17.5, 0, 0],
+					"cubes": [
+						{
+							"origin": [-4.1, 29.6, -4.8],
+							"size": [8.2, 1.9, 9.4],
+							"inflate": 0.51,
+							"uv": [32, 38],
+							"mirror": true
+						},
+						{
+							"origin": [-5.1, 31.6, -5.9],
+							"size": [10.2, 1, 11.5],
+							"uv": [0, 18],
+							"mirror": true
+						}
+					]
+				},
+				{
+					"name": "reflected_hat_rot_01",
+					"parent": "reflected_hat",
+					"pivot": [0, 29.5, -0.8],
+					"rotation": [0, 45, 0],
+					"cubes": [
+						{
+							"origin": [-9, 29.9, -8.8],
+							"size": [17, 2, 17],
+							"uv": [0, 96],
+							"mirror": true
+						}
+					]
+				}
+			]
+		}
+	]
+}

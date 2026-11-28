@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "RED_MUSHROOM_BOOTS",
+    "enabled": true,
+    "data": {
+      "legs": true
+    }
+  }
+]

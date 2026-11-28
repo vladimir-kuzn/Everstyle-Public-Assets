@@ -1,0 +1,40 @@
+{
+  "id": "BATTLEMAGE_LEGGINGS",
+  "slot": "PANTS",
+  "names": {
+    "en_us": "Battlemage Leg Guards",
+    "ru_ru": "Поножи боевого мага"
+  },
+  "categories": "PANTS",
+  "attribution": {
+    "original_name": "Battlemage Armor",
+    "creator": "eanncrod",
+    "source_url": "https://blockbenchworkshop.com/model/eanncrod/battlemage-armor",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle; the armor set was split into individual cosmetic pieces.",
+      "ru_ru": "Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BATTLEMAGE_LEGGINGS/geometry.steve.json",
+      "hash": "25977b4ed9177c966bbbd0319053d183464960e1439df50aa1d39b7609937534"
+    },
+    "geometry.alex.json": {
+      "path": "BATTLEMAGE_LEGGINGS/geometry.alex.json",
+      "hash": "f227ac105544863414faa266198a4b8b24c1cb5d5d7f34326c640a8b9277110c"
+    },
+    "texture.png": {
+      "path": "BATTLEMAGE_LEGGINGS/texture.png",
+      "hash": "275416daa1a6e511fdd76be9689eb70bf8231c4760665a955b9ae12f6b9bf62d"
+    },
+    "settings.json": {
+      "path": "BATTLEMAGE_LEGGINGS/settings.json",
+      "hash": "49352423f8c848e14b030831630d373d891bd3f6204f64865295c5721e3354ef"
+    }
+  }
+}

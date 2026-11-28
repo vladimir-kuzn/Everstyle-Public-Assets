@@ -1,0 +1,40 @@
+{
+  "id": "BATTLEMAGE_WAISTGUARD",
+  "slot": "SKIRT",
+  "names": {
+    "en_us": "Battlemage Waistguard",
+    "ru_ru": "Поясная броня боевого мага"
+  },
+  "categories": "PANTS",
+  "attribution": {
+    "original_name": "Battlemage Armor",
+    "creator": "eanncrod",
+    "source_url": "https://blockbenchworkshop.com/model/eanncrod/battlemage-armor",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle; the armor set was split into individual cosmetic pieces.",
+      "ru_ru": "Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BATTLEMAGE_WAISTGUARD/geometry.steve.json",
+      "hash": "6f017a812fe27078cab2a88496ae79c71c0145b743a8949316a5910729db9d74"
+    },
+    "geometry.alex.json": {
+      "path": "BATTLEMAGE_WAISTGUARD/geometry.alex.json",
+      "hash": "d0a967a1135a3595233d4a12275337e67c3eed85eac213f48f36ae51439c0497"
+    },
+    "texture.png": {
+      "path": "BATTLEMAGE_WAISTGUARD/texture.png",
+      "hash": "275416daa1a6e511fdd76be9689eb70bf8231c4760665a955b9ae12f6b9bf62d"
+    },
+    "settings.json": {
+      "path": "BATTLEMAGE_WAISTGUARD/settings.json",
+      "hash": "eb35745667b3bd89cee9405ab420de52a383b3edb9f97ce37f50a899dc062e2f"
+    }
+  }
+}

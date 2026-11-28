@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "TIKI_TRUNK_MASK",
+    "enabled": true,
+    "data": {
+      "head": true
+    }
+  }
+]

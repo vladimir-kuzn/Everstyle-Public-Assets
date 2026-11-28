@@ -1,0 +1,40 @@
+{
+  "id": "SPILIT",
+  "slot": "PET",
+  "names": {
+    "en_us": "Spilit",
+    "ru_ru": "Спилит"
+  },
+  "categories": "PETS",
+  "attribution": {
+    "original_name": "Spilit",
+    "creator": "fukuda1320",
+    "source_url": "https://blockbenchworkshop.com/model/fukuda1320/spilit",
+    "license": {
+      "id": "CC-BY-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted the original Spilit to Bedrock Geometry 1.12.0. Removed the two-unit-high stand, lowered the floating spirit by two Blockbench model units, and scaled all three spirit cubes and their rotation pivots to 85% (outer width 7.65 units vs. 8-unit Minecraft head). Preserved the original UV mapping, texture, emissive map, and four-second IDLE animation. Uses the Everstyle single-pass Spilit material as before.",
+      "ru_ru": "Оригинальный Spilit перенесён в Bedrock Geometry 1.12.0. Убрана подставка высотой 2 единицы; парящий питомец опущен на 2 единицы модели Blockbench, три куба духа и точки вращения уменьшены до 85% (внешняя ширина 7,65 единицы против 8 у головы игрока). Сохранены исходные UV, текстура, emissive-карта и четырёхсекундная анимация IDLE. Используется прежний однопроходный материал Everstyle для Spilit."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "SPILIT/geometry.steve.json",
+      "hash": "57afc92b5e8db0fcbe0a1830a5f09a35ea1d605070afd2a22b519ff724a50be4"
+    },
+    "animations.json": {
+      "path": "SPILIT/animations.json",
+      "hash": "a2bcf5a35ca297038f20ee83a3f0894fcd099102285ea0aeaab0245b5c07cf30"
+    },
+    "texture.png": {
+      "path": "SPILIT/texture.png",
+      "hash": "624a0e29a9e4ccce2ffb5701c0f0cf6a68f05c379ae1265a2af46c05b3a5c929"
+    },
+    "emissive.png": {
+      "path": "SPILIT/emissive.png",
+      "hash": "9a14ba664be6ab171699b9406fcb8e5a67db94ef675c60ba8960c0ad817c49e2"
+    }
+  }
+}

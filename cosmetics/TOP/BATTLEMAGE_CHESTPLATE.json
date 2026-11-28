@@ -1,0 +1,40 @@
+{
+  "id": "BATTLEMAGE_CHESTPLATE",
+  "slot": "TOP",
+  "names": {
+    "en_us": "Battlemage Chest Armor",
+    "ru_ru": "Нагрудник боевого мага"
+  },
+  "categories": "TOP",
+  "attribution": {
+    "original_name": "Battlemage Armor",
+    "creator": "eanncrod",
+    "source_url": "https://blockbenchworkshop.com/model/eanncrod/battlemage-armor",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle; the armor set was split into individual cosmetic pieces.",
+      "ru_ru": "Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BATTLEMAGE_CHESTPLATE/geometry.steve.json",
+      "hash": "bf855419f9e76adf5ecd3ea88557a7dfd6cda54241f3aef0aef078cba7a5283c"
+    },
+    "geometry.alex.json": {
+      "path": "BATTLEMAGE_CHESTPLATE/geometry.alex.json",
+      "hash": "f70d814b4fdb446a6a4b96883c9ec4d22c77148f1f80a3eefd78ad24532992a8"
+    },
+    "texture.png": {
+      "path": "BATTLEMAGE_CHESTPLATE/texture.png",
+      "hash": "275416daa1a6e511fdd76be9689eb70bf8231c4760665a955b9ae12f6b9bf62d"
+    },
+    "settings.json": {
+      "path": "BATTLEMAGE_CHESTPLATE/settings.json",
+      "hash": "e0849890bcee78b3764406603ae1db86a813e914d570d8810c473e32332b18c0"
+    }
+  }
+}

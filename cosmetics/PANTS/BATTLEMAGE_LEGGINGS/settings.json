@@ -1,0 +1,13 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "BATTLEMAGE_LEGGINGS",
+    "enabled": true,
+    "data": {
+      "head": false,
+      "arms": false,
+      "body": false,
+      "legs": true
+    }
+  }
+]

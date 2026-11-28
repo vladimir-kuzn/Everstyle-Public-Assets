@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "BROWN_MUSHROOM_SHOULDER_PADS",
+    "enabled": true,
+    "data": {
+      "arms": true
+    }
+  }
+]

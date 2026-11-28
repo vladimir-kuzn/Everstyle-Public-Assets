@@ -1,0 +1,32 @@
+{
+  "id": "GRIMHEW_AXE",
+  "slot": "BACK",
+  "names": {
+    "en_us": "Grimhew Axe",
+    "ru_ru": "Топор Гримхью"
+  },
+  "categories": "BACK",
+  "attribution": {
+    "original_name": "Grimhew Axe",
+    "creator": "yair",
+    "source_url": "https://blockbenchworkshop.com/model/yair/grimhew-axe",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "GRIMHEW_AXE/geometry.steve.json",
+      "hash": "12367c9462e980febfb059243df203e4436414cfec7059ebbeccec19bf0da75c"
+    },
+    "texture.png": {
+      "path": "GRIMHEW_AXE/texture.png",
+      "hash": "6c82ddcd9a0ce13d447eddada8d9c7f0f3c6f1e1d4df3e65cdaaed1317ca31db"
+    }
+  }
+}

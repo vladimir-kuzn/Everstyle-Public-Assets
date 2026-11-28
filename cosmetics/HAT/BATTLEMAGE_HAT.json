@@ -1,0 +1,40 @@
+{
+  "id": "BATTLEMAGE_HAT",
+  "slot": "HAT",
+  "names": {
+    "en_us": "Battlemage Hat",
+    "ru_ru": "Шляпа боевого мага"
+  },
+  "categories": "HAT",
+  "attribution": {
+    "original_name": "Battlemage Armor",
+    "creator": "eanncrod",
+    "source_url": "https://blockbenchworkshop.com/model/eanncrod/battlemage-armor",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle; the armor set was split into individual cosmetic pieces.",
+      "ru_ru": "Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BATTLEMAGE_HAT/geometry.steve.json",
+      "hash": "3729bb25c0c8eb9b1a2bdb3c2bf3e214810ca5d3ca9859823e18c056b6c84cc0"
+    },
+    "geometry.alex.json": {
+      "path": "BATTLEMAGE_HAT/geometry.alex.json",
+      "hash": "d3297e46c6eccd34bd42cd5e1a503e95fe3522b174e382b6452cc5619ece1a2a"
+    },
+    "texture.png": {
+      "path": "BATTLEMAGE_HAT/texture.png",
+      "hash": "275416daa1a6e511fdd76be9689eb70bf8231c4760665a955b9ae12f6b9bf62d"
+    },
+    "settings.json": {
+      "path": "BATTLEMAGE_HAT/settings.json",
+      "hash": "8ec64cecd8da50c459ff028aec7b353c2d46bc6730c8f8d150b71859ed7ef50d"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "WOVEN_STRAW_HAT",
+    "enabled": true,
+    "data": {
+      "head": true
+    }
+  }
+]

@@ -1,0 +1,991 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.grimhew_axe",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [0, 1.4, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"side": "LEFT"
+				},
+				{
+					"name": "body",
+					"parent": "root",
+					"pivot": [0, 12, 0]
+				},
+				{
+					"name": "weapon",
+					"parent": "body",
+					"pivot": [0, 20, 4]
+				},
+				{
+					"name": "weapon_cube_01",
+					"parent": "weapon",
+					"pivot": [8.0433, 7.9567, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [7.4933, 7.5817, 3.45],
+							"size": [1.1, 0.75, 1.1],
+							"uv": {
+								"north": {"uv": [54, 51], "uv_size": [2, 2]},
+								"east": {"uv": [58, 51], "uv_size": [2, 2]},
+								"south": {"uv": [56, 51], "uv_size": [2, 2]},
+								"west": {"uv": [60, 51], "uv_size": [2, 2]},
+								"up": {"uv": [64, 53], "uv_size": [-2, -2]},
+								"down": {"uv": [2, 55], "uv_size": [-2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_02",
+					"parent": "weapon",
+					"pivot": [8.4853, 7.5147, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [8.2353, 7.2647, 3.75],
+							"size": [0.5, 0.5, 0.5],
+							"uv": {
+								"north": {"uv": [15, 56], "uv_size": [1, 1]},
+								"east": {"uv": [17, 56], "uv_size": [1, 1]},
+								"south": {"uv": [16, 56], "uv_size": [1, 1]},
+								"west": {"uv": [18, 56], "uv_size": [1, 1]},
+								"up": {"uv": [20, 57], "uv_size": [-1, -1]},
+								"down": {"uv": [21, 57], "uv_size": [-1, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_03",
+					"parent": "weapon",
+					"pivot": [7.4246, 8.5754, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [6.4246, 8.0754, 3],
+							"size": [2, 1, 2],
+							"uv": {
+								"north": {"uv": [12, 51], "uv_size": [4, 2]},
+								"east": {"uv": [20, 51], "uv_size": [4, 2]},
+								"south": {"uv": [16, 51], "uv_size": [4, 2]},
+								"west": {"uv": [24, 51], "uv_size": [4, 2]},
+								"up": {"uv": [14, 47], "uv_size": [-4, -4]},
+								"down": {"uv": [18, 47], "uv_size": [-4, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_04",
+					"parent": "weapon",
+					"pivot": [1.0607, 14.9393, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [0.3607, 6.4393, 3.3],
+							"size": [1.4, 17, 1.4],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [3, 34]},
+								"east": {"uv": [6, 0], "uv_size": [3, 34]},
+								"south": {"uv": [3, 0], "uv_size": [3, 34]},
+								"west": {"uv": [9, 0], "uv_size": [3, 34]},
+								"up": {"uv": [3, 51], "uv_size": [-3, -3]},
+								"down": {"uv": [6, 51], "uv_size": [-3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_05",
+					"parent": "weapon",
+					"pivot": [5.3033, 10.6967, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [4.4533, 8.1967, 3.15],
+							"size": [1.7, 5, 1.7],
+							"uv": {
+								"north": {"uv": [44, 0], "uv_size": [3, 10]},
+								"east": {"uv": [50, 0], "uv_size": [3, 10]},
+								"south": {"uv": [47, 0], "uv_size": [3, 10]},
+								"west": {"uv": [53, 0], "uv_size": [3, 10]},
+								"up": {"uv": [9, 51], "uv_size": [-3, -3]},
+								"down": {"uv": [12, 51], "uv_size": [-3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_06",
+					"parent": "weapon",
+					"pivot": [3.3588, 12.6412, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [2.3588, 12.3912, 3],
+							"size": [2, 0.5, 2],
+							"uv": {
+								"north": {"uv": [30, 55], "uv_size": [4, 1]},
+								"east": {"uv": [38, 55], "uv_size": [4, 1]},
+								"south": {"uv": [34, 55], "uv_size": [4, 1]},
+								"west": {"uv": [42, 55], "uv_size": [4, 1]},
+								"up": {"uv": [22, 47], "uv_size": [-4, -4]},
+								"down": {"uv": [26, 47], "uv_size": [-4, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_07",
+					"parent": "weapon",
+					"pivot": [0.8839, 15.1161, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [0.0839, 14.8661, 3.2],
+							"size": [1.6, 0.5, 1.6],
+							"uv": {
+								"north": {"uv": [54, 55], "uv_size": [3, 1]},
+								"east": {"uv": [60, 55], "uv_size": [3, 1]},
+								"south": {"uv": [57, 55], "uv_size": [3, 1]},
+								"west": {"uv": [0, 56], "uv_size": [3, 1]},
+								"up": {"uv": [15, 51], "uv_size": [-3, -3]},
+								"down": {"uv": [18, 51], "uv_size": [-3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_08",
+					"parent": "weapon",
+					"pivot": [-3.0052, 19.0052, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-4.3052, 16.7552, 2.7],
+							"size": [2.6, 4.5, 2.6],
+							"uv": {
+								"north": {"uv": [56, 0], "uv_size": [5, 9]},
+								"east": {"uv": [5, 34], "uv_size": [5, 9]},
+								"south": {"uv": [0, 34], "uv_size": [5, 9]},
+								"west": {"uv": [10, 34], "uv_size": [5, 9]},
+								"up": {"uv": [5, 48], "uv_size": [-5, -5]},
+								"down": {"uv": [10, 48], "uv_size": [-5, -5]}
+							}
+						},
+						{
+							"origin": [-3.5052, 18.5052, 2.55],
+							"size": [1, 1, 2.9],
+							"uv": {
+								"north": {"uv": [2, 53], "uv_size": [2, 2]},
+								"east": {"uv": [38, 48], "uv_size": [6, 2]},
+								"south": {"uv": [4, 53], "uv_size": [2, 2]},
+								"west": {"uv": [44, 48], "uv_size": [6, 2]},
+								"up": {"uv": [53, 40], "uv_size": [-2, -6]},
+								"down": {"uv": [55, 40], "uv_size": [-2, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_09",
+					"parent": "weapon",
+					"pivot": [-1.4849, 20.5255, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-2.3349, 18.7755, 3.15],
+							"size": [1.7, 3.5, 1.7],
+							"uv": {
+								"north": {"uv": [15, 34], "uv_size": [3, 7]},
+								"east": {"uv": [21, 34], "uv_size": [3, 7]},
+								"south": {"uv": [18, 34], "uv_size": [3, 7]},
+								"west": {"uv": [24, 34], "uv_size": [3, 7]},
+								"up": {"uv": [21, 51], "uv_size": [-3, -3]},
+								"down": {"uv": [24, 51], "uv_size": [-3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_10",
+					"parent": "weapon",
+					"pivot": [0, 22.364, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-1.5, 19.364, 3.4],
+							"size": [3, 6, 1.2],
+							"uv": {
+								"north": {"uv": [28, 0], "uv_size": [6, 12]},
+								"east": {"uv": [40, 0], "uv_size": [2, 12]},
+								"south": {"uv": [34, 0], "uv_size": [6, 12]},
+								"west": {"uv": [42, 0], "uv_size": [2, 12]},
+								"up": {"uv": [56, 50], "uv_size": [-6, -2]},
+								"down": {"uv": [62, 50], "uv_size": [-6, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_11",
+					"parent": "weapon",
+					"pivot": [0.5303, 22.8943, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-0.2197, 18.8943, 3.55],
+							"size": [1.5, 8, 0.9],
+							"uv": {
+								"north": {"uv": [12, 0], "uv_size": [3, 16]},
+								"east": {"uv": [18, 0], "uv_size": [2, 16]},
+								"south": {"uv": [15, 0], "uv_size": [3, 16]},
+								"west": {"uv": [20, 0], "uv_size": [2, 16]},
+								"up": {"uv": [39, 53], "uv_size": [-3, -2]},
+								"down": {"uv": [42, 53], "uv_size": [-3, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_12",
+					"parent": "weapon",
+					"pivot": [1.4142, 23.7782, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [0.9142, 20.2782, 3.65],
+							"size": [1, 7, 0.7],
+							"uv": {
+								"north": {"uv": [22, 0], "uv_size": [2, 14]},
+								"east": {"uv": [26, 0], "uv_size": [1, 14]},
+								"south": {"uv": [24, 0], "uv_size": [2, 14]},
+								"west": {"uv": [27, 0], "uv_size": [1, 14]},
+								"up": {"uv": [5, 57], "uv_size": [-2, -1]},
+								"down": {"uv": [7, 57], "uv_size": [-2, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_13",
+					"parent": "weapon",
+					"pivot": [-2.2274, 26.4298, 4],
+					"rotation": [0, 0, 22.5],
+					"cubes": [
+						{
+							"origin": [-3.7481, 25.8798, 3.65],
+							"size": [3.0414, 1.1, 0.7],
+							"uv": {
+								"north": {"uv": [0, 51], "uv_size": [6, 2]},
+								"east": {"uv": [26, 53], "uv_size": [1, 2]},
+								"south": {"uv": [6, 51], "uv_size": [6, 2]},
+								"west": {"uv": [27, 53], "uv_size": [1, 2]},
+								"up": {"uv": [38, 54], "uv_size": [-6, -1]},
+								"down": {"uv": [44, 54], "uv_size": [-6, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_14",
+					"parent": "weapon",
+					"pivot": [4.0659, 20.1366, 4],
+					"rotation": [0, 0, -22.5],
+					"cubes": [
+						{
+							"origin": [3.5159, 18.6159, 3.65],
+							"size": [1.1, 3.0414, 0.7],
+							"uv": {
+								"north": {"uv": [55, 34], "uv_size": [2, 6]},
+								"east": {"uv": [59, 34], "uv_size": [1, 6]},
+								"south": {"uv": [57, 34], "uv_size": [2, 6]},
+								"west": {"uv": [60, 34], "uv_size": [1, 6]},
+								"up": {"uv": [9, 57], "uv_size": [-2, -1]},
+								"down": {"uv": [11, 57], "uv_size": [-2, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_15",
+					"parent": "weapon",
+					"pivot": [-3.3588, 25.5106, 4],
+					"rotation": [0, 0, 22.5],
+					"cubes": [
+						{
+							"origin": [-3.9178, 24.8106, 3.55],
+							"size": [1.1181, 1.4, 0.9],
+							"uv": {
+								"north": {"uv": [30, 48], "uv_size": [2, 3]},
+								"east": {"uv": [34, 48], "uv_size": [2, 3]},
+								"south": {"uv": [32, 48], "uv_size": [2, 3]},
+								"west": {"uv": [36, 48], "uv_size": [2, 3]},
+								"up": {"uv": [8, 55], "uv_size": [-2, -2]},
+								"down": {"uv": [10, 55], "uv_size": [-2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_16",
+					"parent": "weapon",
+					"pivot": [3.1466, 19.0052, 4],
+					"rotation": [0, 0, -22.5],
+					"cubes": [
+						{
+							"origin": [2.4466, 18.4462, 3.55],
+							"size": [1.4, 1.118, 0.9],
+							"uv": {
+								"north": {"uv": [42, 51], "uv_size": [3, 2]},
+								"east": {"uv": [10, 53], "uv_size": [2, 2]},
+								"south": {"uv": [45, 51], "uv_size": [3, 2]},
+								"west": {"uv": [12, 53], "uv_size": [2, 2]},
+								"up": {"uv": [51, 53], "uv_size": [-3, -2]},
+								"down": {"uv": [54, 53], "uv_size": [-3, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_17",
+					"parent": "weapon",
+					"pivot": [0.1768, 22.1872, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-0.7232, 21.1872, 3.35],
+							"size": [1.8, 2, 1.3],
+							"uv": {
+								"north": {"uv": [26, 43], "uv_size": [4, 4]},
+								"east": {"uv": [34, 43], "uv_size": [3, 4]},
+								"south": {"uv": [30, 43], "uv_size": [4, 4]},
+								"west": {"uv": [37, 43], "uv_size": [3, 4]},
+								"up": {"uv": [44, 46], "uv_size": [-4, -3]},
+								"down": {"uv": [48, 46], "uv_size": [-4, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_18",
+					"parent": "weapon",
+					"pivot": [-1.9092, 17.9092, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-3.3592, 17.6092, 2.55],
+							"size": [2.9, 0.6, 2.9],
+							"uv": {
+								"north": {"uv": [44, 53], "uv_size": [6, 1]},
+								"east": {"uv": [56, 53], "uv_size": [6, 1]},
+								"south": {"uv": [50, 53], "uv_size": [6, 1]},
+								"west": {"uv": [0, 55], "uv_size": [6, 1]},
+								"up": {"uv": [33, 40], "uv_size": [-6, -6]},
+								"down": {"uv": [39, 40], "uv_size": [-6, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_19",
+					"parent": "weapon",
+					"pivot": [-4.1012, 20.1012, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-5.5512, 19.8012, 2.55],
+							"size": [2.9, 0.6, 2.9],
+							"uv": {
+								"north": {"uv": [6, 55], "uv_size": [6, 1]},
+								"east": {"uv": [18, 55], "uv_size": [6, 1]},
+								"south": {"uv": [12, 55], "uv_size": [6, 1]},
+								"west": {"uv": [24, 55], "uv_size": [6, 1]},
+								"up": {"uv": [45, 40], "uv_size": [-6, -6]},
+								"down": {"uv": [51, 40], "uv_size": [-6, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_20",
+					"parent": "weapon",
+					"pivot": [-4.5962, 17.4142, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-5.5462, 16.7142, 3.35],
+							"size": [1.9, 1.4, 1.3],
+							"uv": {
+								"north": {"uv": [48, 43], "uv_size": [4, 3]},
+								"east": {"uv": [24, 48], "uv_size": [3, 3]},
+								"south": {"uv": [52, 43], "uv_size": [4, 3]},
+								"west": {"uv": [27, 48], "uv_size": [3, 3]},
+								"up": {"uv": [60, 46], "uv_size": [-4, -3]},
+								"down": {"uv": [64, 46], "uv_size": [-4, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_21",
+					"parent": "weapon",
+					"pivot": [-5.8866, 16.3712, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-6.8035, 16.0212, 3.6],
+							"size": [1.8337, 0.7, 0.8],
+							"uv": {
+								"north": {"uv": [46, 55], "uv_size": [4, 1]},
+								"east": {"uv": [11, 56], "uv_size": [2, 1]},
+								"south": {"uv": [50, 55], "uv_size": [4, 1]},
+								"west": {"uv": [13, 56], "uv_size": [2, 1]},
+								"up": {"uv": [32, 53], "uv_size": [-4, -2]},
+								"down": {"uv": [36, 53], "uv_size": [-4, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_22",
+					"parent": "weapon",
+					"pivot": [-5.0381, 21.0381, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-5.5881, 20.4131, 3.45],
+							"size": [1.1, 1.25, 1.1],
+							"uv": {
+								"north": {"uv": [14, 53], "uv_size": [2, 2]},
+								"east": {"uv": [18, 53], "uv_size": [2, 2]},
+								"south": {"uv": [16, 53], "uv_size": [2, 2]},
+								"west": {"uv": [20, 53], "uv_size": [2, 2]},
+								"up": {"uv": [24, 55], "uv_size": [-2, -2]},
+								"down": {"uv": [26, 55], "uv_size": [-2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "weapon_cube_23",
+					"parent": "weapon",
+					"pivot": [-5.8336, 21.8336, 4],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-6.0836, 21.3336, 3.75],
+							"size": [0.5, 1, 0.5],
+							"uv": {
+								"north": {"uv": [28, 53], "uv_size": [1, 2]},
+								"east": {"uv": [30, 53], "uv_size": [1, 2]},
+								"south": {"uv": [29, 53], "uv_size": [1, 2]},
+								"west": {"uv": [31, 53], "uv_size": [1, 2]},
+								"up": {"uv": [22, 57], "uv_size": [-1, -1]},
+								"down": {"uv": [23, 57], "uv_size": [-1, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "__root",
+					"pivot": [0, 0, 0],
+					"side": "RIGHT"
+				},
+				{
+					"name": "__body",
+					"parent": "__root",
+					"pivot": [0, 12, 0]
+				},
+				{
+					"name": "reflected_weapon",
+					"parent": "__body",
+					"pivot": [0, 20, 4]
+				},
+				{
+					"name": "reflected_weapon_cube_01",
+					"parent": "reflected_weapon",
+					"pivot": [-8.0433, 7.9567, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-8.5933, 7.5817, 3.45],
+							"size": [1.1, 0.75, 1.1],
+							"uv": {
+								"north": {"uv": [56, 51], "uv_size": [-2, 2]},
+								"west": {"uv": [60, 51], "uv_size": [-2, 2]},
+								"south": {"uv": [58, 51], "uv_size": [-2, 2]},
+								"east": {"uv": [62, 51], "uv_size": [-2, 2]},
+								"up": {"uv": [62, 53], "uv_size": [2, -2]},
+								"down": {"uv": [0, 55], "uv_size": [2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_02",
+					"parent": "reflected_weapon",
+					"pivot": [-8.4853, 7.5147, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-8.7353, 7.2647, 3.75],
+							"size": [0.5, 0.5, 0.5],
+							"uv": {
+								"north": {"uv": [16, 56], "uv_size": [-1, 1]},
+								"west": {"uv": [18, 56], "uv_size": [-1, 1]},
+								"south": {"uv": [17, 56], "uv_size": [-1, 1]},
+								"east": {"uv": [19, 56], "uv_size": [-1, 1]},
+								"up": {"uv": [19, 57], "uv_size": [1, -1]},
+								"down": {"uv": [20, 57], "uv_size": [1, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_03",
+					"parent": "reflected_weapon",
+					"pivot": [-7.4246, 8.5754, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-8.4246, 8.0754, 3],
+							"size": [2, 1, 2],
+							"uv": {
+								"north": {"uv": [16, 51], "uv_size": [-4, 2]},
+								"west": {"uv": [24, 51], "uv_size": [-4, 2]},
+								"south": {"uv": [20, 51], "uv_size": [-4, 2]},
+								"east": {"uv": [28, 51], "uv_size": [-4, 2]},
+								"up": {"uv": [10, 47], "uv_size": [4, -4]},
+								"down": {"uv": [14, 47], "uv_size": [4, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_04",
+					"parent": "reflected_weapon",
+					"pivot": [-1.0607, 14.9393, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-1.7607, 6.4393, 3.3],
+							"size": [1.4, 17, 1.4],
+							"uv": {
+								"north": {"uv": [3, 0], "uv_size": [-3, 34]},
+								"west": {"uv": [9, 0], "uv_size": [-3, 34]},
+								"south": {"uv": [6, 0], "uv_size": [-3, 34]},
+								"east": {"uv": [12, 0], "uv_size": [-3, 34]},
+								"up": {"uv": [0, 51], "uv_size": [3, -3]},
+								"down": {"uv": [3, 51], "uv_size": [3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_05",
+					"parent": "reflected_weapon",
+					"pivot": [-5.3033, 10.6967, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-6.1533, 8.1967, 3.15],
+							"size": [1.7, 5, 1.7],
+							"uv": {
+								"north": {"uv": [47, 0], "uv_size": [-3, 10]},
+								"west": {"uv": [53, 0], "uv_size": [-3, 10]},
+								"south": {"uv": [50, 0], "uv_size": [-3, 10]},
+								"east": {"uv": [56, 0], "uv_size": [-3, 10]},
+								"up": {"uv": [6, 51], "uv_size": [3, -3]},
+								"down": {"uv": [9, 51], "uv_size": [3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_06",
+					"parent": "reflected_weapon",
+					"pivot": [-3.3588, 12.6412, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-4.3588, 12.3912, 3],
+							"size": [2, 0.5, 2],
+							"uv": {
+								"north": {"uv": [34, 55], "uv_size": [-4, 1]},
+								"west": {"uv": [42, 55], "uv_size": [-4, 1]},
+								"south": {"uv": [38, 55], "uv_size": [-4, 1]},
+								"east": {"uv": [46, 55], "uv_size": [-4, 1]},
+								"up": {"uv": [18, 47], "uv_size": [4, -4]},
+								"down": {"uv": [22, 47], "uv_size": [4, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_07",
+					"parent": "reflected_weapon",
+					"pivot": [-0.8839, 15.1161, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-1.6839, 14.8661, 3.2],
+							"size": [1.6, 0.5, 1.6],
+							"uv": {
+								"north": {"uv": [57, 55], "uv_size": [-3, 1]},
+								"west": {"uv": [63, 55], "uv_size": [-3, 1]},
+								"south": {"uv": [60, 55], "uv_size": [-3, 1]},
+								"east": {"uv": [3, 56], "uv_size": [-3, 1]},
+								"up": {"uv": [12, 51], "uv_size": [3, -3]},
+								"down": {"uv": [15, 51], "uv_size": [3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_08",
+					"parent": "reflected_weapon",
+					"pivot": [3.0052, 19.0052, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [1.7052, 16.7552, 2.7],
+							"size": [2.6, 4.5, 2.6],
+							"uv": {
+								"north": {"uv": [61, 0], "uv_size": [-5, 9]},
+								"west": {"uv": [10, 34], "uv_size": [-5, 9]},
+								"south": {"uv": [5, 34], "uv_size": [-5, 9]},
+								"east": {"uv": [15, 34], "uv_size": [-5, 9]},
+								"up": {"uv": [0, 48], "uv_size": [5, -5]},
+								"down": {"uv": [5, 48], "uv_size": [5, -5]}
+							}
+						},
+						{
+							"origin": [2.5052, 18.5052, 2.55],
+							"size": [1, 1, 2.9],
+							"uv": {
+								"north": {"uv": [4, 53], "uv_size": [-2, 2]},
+								"west": {"uv": [44, 48], "uv_size": [-6, 2]},
+								"south": {"uv": [6, 53], "uv_size": [-2, 2]},
+								"east": {"uv": [50, 48], "uv_size": [-6, 2]},
+								"up": {"uv": [51, 40], "uv_size": [2, -6]},
+								"down": {"uv": [53, 40], "uv_size": [2, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_09",
+					"parent": "reflected_weapon",
+					"pivot": [1.4849, 20.5255, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [0.6349, 18.7755, 3.15],
+							"size": [1.7, 3.5, 1.7],
+							"uv": {
+								"north": {"uv": [18, 34], "uv_size": [-3, 7]},
+								"west": {"uv": [24, 34], "uv_size": [-3, 7]},
+								"south": {"uv": [21, 34], "uv_size": [-3, 7]},
+								"east": {"uv": [27, 34], "uv_size": [-3, 7]},
+								"up": {"uv": [18, 51], "uv_size": [3, -3]},
+								"down": {"uv": [21, 51], "uv_size": [3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_10",
+					"parent": "reflected_weapon",
+					"pivot": [0, 22.364, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-1.5, 19.364, 3.4],
+							"size": [3, 6, 1.2],
+							"uv": {
+								"north": {"uv": [34, 0], "uv_size": [-6, 12]},
+								"west": {"uv": [42, 0], "uv_size": [-2, 12]},
+								"south": {"uv": [40, 0], "uv_size": [-6, 12]},
+								"east": {"uv": [44, 0], "uv_size": [-2, 12]},
+								"up": {"uv": [50, 50], "uv_size": [6, -2]},
+								"down": {"uv": [56, 50], "uv_size": [6, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_11",
+					"parent": "reflected_weapon",
+					"pivot": [-0.5303, 22.8943, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-1.2803, 18.8943, 3.55],
+							"size": [1.5, 8, 0.9],
+							"uv": {
+								"north": {"uv": [15, 0], "uv_size": [-3, 16]},
+								"west": {"uv": [20, 0], "uv_size": [-2, 16]},
+								"south": {"uv": [18, 0], "uv_size": [-3, 16]},
+								"east": {"uv": [22, 0], "uv_size": [-2, 16]},
+								"up": {"uv": [36, 53], "uv_size": [3, -2]},
+								"down": {"uv": [39, 53], "uv_size": [3, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_12",
+					"parent": "reflected_weapon",
+					"pivot": [-1.4142, 23.7782, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-1.9142, 20.2782, 3.65],
+							"size": [1, 7, 0.7],
+							"uv": {
+								"north": {"uv": [24, 0], "uv_size": [-2, 14]},
+								"west": {"uv": [27, 0], "uv_size": [-1, 14]},
+								"south": {"uv": [26, 0], "uv_size": [-2, 14]},
+								"east": {"uv": [28, 0], "uv_size": [-1, 14]},
+								"up": {"uv": [3, 57], "uv_size": [2, -1]},
+								"down": {"uv": [5, 57], "uv_size": [2, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_13",
+					"parent": "reflected_weapon",
+					"pivot": [2.2274, 26.4298, 4],
+					"rotation": [0, 0, -22.5],
+					"cubes": [
+						{
+							"origin": [0.7067, 25.8798, 3.65],
+							"size": [3.0414, 1.1, 0.7],
+							"uv": {
+								"north": {"uv": [6, 51], "uv_size": [-6, 2]},
+								"west": {"uv": [27, 53], "uv_size": [-1, 2]},
+								"south": {"uv": [12, 51], "uv_size": [-6, 2]},
+								"east": {"uv": [28, 53], "uv_size": [-1, 2]},
+								"up": {"uv": [32, 54], "uv_size": [6, -1]},
+								"down": {"uv": [38, 54], "uv_size": [6, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_14",
+					"parent": "reflected_weapon",
+					"pivot": [-4.0659, 20.1366, 4],
+					"rotation": [0, 0, 22.5],
+					"cubes": [
+						{
+							"origin": [-4.6159, 18.6159, 3.65],
+							"size": [1.1, 3.0414, 0.7],
+							"uv": {
+								"north": {"uv": [57, 34], "uv_size": [-2, 6]},
+								"west": {"uv": [60, 34], "uv_size": [-1, 6]},
+								"south": {"uv": [59, 34], "uv_size": [-2, 6]},
+								"east": {"uv": [61, 34], "uv_size": [-1, 6]},
+								"up": {"uv": [7, 57], "uv_size": [2, -1]},
+								"down": {"uv": [9, 57], "uv_size": [2, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_15",
+					"parent": "reflected_weapon",
+					"pivot": [3.3588, 25.5106, 4],
+					"rotation": [0, 0, -22.5],
+					"cubes": [
+						{
+							"origin": [2.7997, 24.8106, 3.55],
+							"size": [1.1181, 1.4, 0.9],
+							"uv": {
+								"north": {"uv": [32, 48], "uv_size": [-2, 3]},
+								"west": {"uv": [36, 48], "uv_size": [-2, 3]},
+								"south": {"uv": [34, 48], "uv_size": [-2, 3]},
+								"east": {"uv": [38, 48], "uv_size": [-2, 3]},
+								"up": {"uv": [6, 55], "uv_size": [2, -2]},
+								"down": {"uv": [8, 55], "uv_size": [2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_16",
+					"parent": "reflected_weapon",
+					"pivot": [-3.1466, 19.0052, 4],
+					"rotation": [0, 0, 22.5],
+					"cubes": [
+						{
+							"origin": [-3.8466, 18.4462, 3.55],
+							"size": [1.4, 1.118, 0.9],
+							"uv": {
+								"north": {"uv": [45, 51], "uv_size": [-3, 2]},
+								"west": {"uv": [12, 53], "uv_size": [-2, 2]},
+								"south": {"uv": [48, 51], "uv_size": [-3, 2]},
+								"east": {"uv": [14, 53], "uv_size": [-2, 2]},
+								"up": {"uv": [48, 53], "uv_size": [3, -2]},
+								"down": {"uv": [51, 53], "uv_size": [3, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_17",
+					"parent": "reflected_weapon",
+					"pivot": [-0.1768, 22.1872, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [-1.0768, 21.1872, 3.35],
+							"size": [1.8, 2, 1.3],
+							"uv": {
+								"north": {"uv": [30, 43], "uv_size": [-4, 4]},
+								"west": {"uv": [37, 43], "uv_size": [-3, 4]},
+								"south": {"uv": [34, 43], "uv_size": [-4, 4]},
+								"east": {"uv": [40, 43], "uv_size": [-3, 4]},
+								"up": {"uv": [40, 46], "uv_size": [4, -3]},
+								"down": {"uv": [44, 46], "uv_size": [4, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_18",
+					"parent": "reflected_weapon",
+					"pivot": [1.9092, 17.9092, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [0.4592, 17.6092, 2.55],
+							"size": [2.9, 0.6, 2.9],
+							"uv": {
+								"north": {"uv": [50, 53], "uv_size": [-6, 1]},
+								"west": {"uv": [62, 53], "uv_size": [-6, 1]},
+								"south": {"uv": [56, 53], "uv_size": [-6, 1]},
+								"east": {"uv": [6, 55], "uv_size": [-6, 1]},
+								"up": {"uv": [27, 40], "uv_size": [6, -6]},
+								"down": {"uv": [33, 40], "uv_size": [6, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_19",
+					"parent": "reflected_weapon",
+					"pivot": [4.1012, 20.1012, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [2.6512, 19.8012, 2.55],
+							"size": [2.9, 0.6, 2.9],
+							"uv": {
+								"north": {"uv": [12, 55], "uv_size": [-6, 1]},
+								"west": {"uv": [24, 55], "uv_size": [-6, 1]},
+								"south": {"uv": [18, 55], "uv_size": [-6, 1]},
+								"east": {"uv": [30, 55], "uv_size": [-6, 1]},
+								"up": {"uv": [39, 40], "uv_size": [6, -6]},
+								"down": {"uv": [45, 40], "uv_size": [6, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_20",
+					"parent": "reflected_weapon",
+					"pivot": [4.5962, 17.4142, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [3.6462, 16.7142, 3.35],
+							"size": [1.9, 1.4, 1.3],
+							"uv": {
+								"north": {"uv": [52, 43], "uv_size": [-4, 3]},
+								"west": {"uv": [27, 48], "uv_size": [-3, 3]},
+								"south": {"uv": [56, 43], "uv_size": [-4, 3]},
+								"east": {"uv": [30, 48], "uv_size": [-3, 3]},
+								"up": {"uv": [56, 46], "uv_size": [4, -3]},
+								"down": {"uv": [60, 46], "uv_size": [4, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_21",
+					"parent": "reflected_weapon",
+					"pivot": [5.8866, 16.3712, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [4.9698, 16.0212, 3.6],
+							"size": [1.8337, 0.7, 0.8],
+							"uv": {
+								"north": {"uv": [50, 55], "uv_size": [-4, 1]},
+								"west": {"uv": [13, 56], "uv_size": [-2, 1]},
+								"south": {"uv": [54, 55], "uv_size": [-4, 1]},
+								"east": {"uv": [15, 56], "uv_size": [-2, 1]},
+								"up": {"uv": [28, 53], "uv_size": [4, -2]},
+								"down": {"uv": [32, 53], "uv_size": [4, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_22",
+					"parent": "reflected_weapon",
+					"pivot": [5.0381, 21.0381, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [4.4881, 20.4131, 3.45],
+							"size": [1.1, 1.25, 1.1],
+							"uv": {
+								"north": {"uv": [16, 53], "uv_size": [-2, 2]},
+								"west": {"uv": [20, 53], "uv_size": [-2, 2]},
+								"south": {"uv": [18, 53], "uv_size": [-2, 2]},
+								"east": {"uv": [22, 53], "uv_size": [-2, 2]},
+								"up": {"uv": [22, 55], "uv_size": [2, -2]},
+								"down": {"uv": [24, 55], "uv_size": [2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "reflected_weapon_cube_23",
+					"parent": "reflected_weapon",
+					"pivot": [5.8336, 21.8336, 4],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [5.5836, 21.3336, 3.75],
+							"size": [0.5, 1, 0.5],
+							"uv": {
+								"north": {"uv": [29, 53], "uv_size": [-1, 2]},
+								"west": {"uv": [31, 53], "uv_size": [-1, 2]},
+								"south": {"uv": [30, 53], "uv_size": [-1, 2]},
+								"east": {"uv": [32, 53], "uv_size": [-1, 2]},
+								"up": {"uv": [21, 57], "uv_size": [1, -1]},
+								"down": {"uv": [22, 57], "uv_size": [1, -1]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "BATTLEMAGE_ARMOR",
+  "slot": "FULL_BODY",
+  "names": {
+    "en_us": "Set of Battlemage Armor",
+    "ru_ru": "Комплект Доспехов боевого мага"
+  },
+  "categories": "OUTERWEAR",
+  "attribution": {
+    "original_name": "Battlemage Armor",
+    "creator": "eanncrod",
+    "source_url": "https://blockbenchworkshop.com/model/eanncrod/battlemage-armor",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle; the armor set was split into individual cosmetic pieces.",
+      "ru_ru": "Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BATTLEMAGE_ARMOR/geometry.steve.json",
+      "hash": "f97b66f3c2700439d2de352cda6058fb3a2fd090cde38107c14d635e943853b9"
+    },
+    "texture.png": {
+      "path": "BATTLEMAGE_ARMOR/texture.png",
+      "hash": "275416daa1a6e511fdd76be9689eb70bf8231c4760665a955b9ae12f6b9bf62d"
+    },
+    "settings.json": {
+      "path": "BATTLEMAGE_ARMOR/settings.json",
+      "hash": "e59c4c8b0a80d6284109ce79927541e171365985232a459bf5f8dbd86a773633"
+    }
+  }
+}

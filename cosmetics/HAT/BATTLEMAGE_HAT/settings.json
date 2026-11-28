@@ -1,0 +1,13 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "BATTLEMAGE_HAT",
+    "enabled": true,
+    "data": {
+      "head": true,
+      "arms": false,
+      "body": false,
+      "legs": false
+    }
+  }
+]

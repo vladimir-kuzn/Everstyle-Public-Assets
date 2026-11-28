@@ -1,0 +1,40 @@
+{
+  "id": "ARCHEOLOGY_GOGGLES",
+  "slot": "FACE",
+  "names": {
+    "en_us": "Archaeology Goggles",
+    "ru_ru": "Очки археолога"
+  },
+  "categories": "FACE",
+  "attribution": {
+    "original_name": "Archeology Goggle",
+    "creator": "fukuda1320",
+    "source_url": "https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle",
+    "license": {
+      "id": "CC-BY-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "ARCHEOLOGY_GOGGLES/geometry.steve.json",
+      "hash": "b7a4267d8fe65fec1d736514c9a6938c0d5899f1f63e62195748b0d22440940c"
+    },
+    "texture.png": {
+      "path": "ARCHEOLOGY_GOGGLES/texture.png",
+      "hash": "cd308a38b195e8e4ab292fbce944fc6c594c16649eeb55670e1ecfbd45695ced"
+    },
+    "skin_mask.steve.png": {
+      "path": "ARCHEOLOGY_GOGGLES/skin_mask.steve.png",
+      "hash": "63dc3d11d2b11b2ea94a066e733a9e7176de2a6d459bbbc1da2cecee5764d512"
+    },
+    "settings.json": {
+      "path": "ARCHEOLOGY_GOGGLES/settings.json",
+      "hash": "8e4b0d4a4da4ebb7061b294f3a37a37089f1e472addcb14daf7dd30899b7e15f"
+    }
+  }
+}

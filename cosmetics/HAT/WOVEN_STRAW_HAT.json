@@ -1,0 +1,40 @@
+{
+  "id": "WOVEN_STRAW_HAT",
+  "slot": "HAT",
+  "names": {
+    "en_us": "Woven Straw Hat",
+    "ru_ru": "Плетеная соломенная шляпа"
+  },
+  "categories": "HAT",
+  "attribution": {
+    "original_name": "Straw Hat",
+    "creator": "alexander",
+    "source_url": "https://blockbenchworkshop.com/model/alexander/straw-hat",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "resources": {
+    "texture.png": {
+      "path": "WOVEN_STRAW_HAT/texture.png",
+      "hash": "3341c1b9cb162f1261bd7357c617018201527abaab081302207d1b6915d3fee0"
+    },
+    "geometry.steve.json": {
+      "path": "WOVEN_STRAW_HAT/geometry.steve.json",
+      "hash": "6f6dfd1fd4dc694dddd586c9658006524e2272b54ffa3377eaa9e397c3fba650"
+    },
+    "skin_mask.steve.png": {
+      "path": "WOVEN_STRAW_HAT/skin_mask.steve.png",
+      "hash": "5a65293847a37cfbf4037b9fa8523c4ce18edd6113fe468218dc9a3f023255ec"
+    },
+    "settings.json": {
+      "path": "WOVEN_STRAW_HAT/settings.json",
+      "hash": "ffd11e1978a704e6c13e2a264c79aeb4e5190bd969724d3290a8d948d7e0f4d7"
+    }
+  }
+}

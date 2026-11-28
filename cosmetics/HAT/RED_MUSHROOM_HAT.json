@@ -1,0 +1,40 @@
+{
+  "id": "RED_MUSHROOM_HAT",
+  "slot": "HAT",
+  "names": {
+    "en_us": "Red Mushroom Hat",
+    "ru_ru": "Красная грибная шляпа"
+  },
+  "categories": "HAT",
+  "attribution": {
+    "original_name": "Red Mushroom Hat (Cosmetic)",
+    "creator": "polyjo",
+    "source_url": "https://blockbenchworkshop.com/model/polyjo/red-mushroom-hat-cosmetic",
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "RED_MUSHROOM_HAT/geometry.steve.json",
+      "hash": "3e42ee32b9b07752ade95162657a16ace047679774f042b487c8610b450b182f"
+    },
+    "texture.png": {
+      "path": "RED_MUSHROOM_HAT/texture.png",
+      "hash": "4eff3f38e67b5be427f44e69e071f95a51e8c1cfb7f42709109e11ffbc1874da"
+    },
+    "skin_mask.steve.png": {
+      "path": "RED_MUSHROOM_HAT/skin_mask.steve.png",
+      "hash": "af7de0e0ffe3acf85542ccf57d44ecc039a47248269d99208df66b429986513f"
+    },
+    "settings.json": {
+      "path": "RED_MUSHROOM_HAT/settings.json",
+      "hash": "59bdb28db89fc17261968482023aa690c4d8c85d5a9f0f798294949466c1e865"
+    }
+  }
+}

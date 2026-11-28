@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "BARBOSSA_HAT",
+    "enabled": true,
+    "data": {
+      "head": true
+    }
+  }
+]

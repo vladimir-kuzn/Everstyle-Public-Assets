@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "BROWN_MUSHROOM_BOXING_GLOVES",
+    "enabled": true,
+    "data": {
+      "arms": true
+    }
+  }
+]

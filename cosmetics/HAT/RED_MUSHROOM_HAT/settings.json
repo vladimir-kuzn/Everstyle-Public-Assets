@@ -1,0 +1,10 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "RED_MUSHROOM_HAT",
+    "enabled": true,
+    "data": {
+      "head": true
+    }
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "id": "BATTLEMAGE_ARMGUARDS",
+  "slot": "ARMS",
+  "names": {
+    "en_us": "Battlemage Arm Guards",
+    "ru_ru": "Наручи боевого мага"
+  },
+  "categories": "ARMS",
+  "attribution": {
+    "original_name": "Battlemage Armor",
+    "creator": "eanncrod",
+    "source_url": "https://blockbenchworkshop.com/model/eanncrod/battlemage-armor",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted for Everstyle; the armor set was split into individual cosmetic pieces.",
+      "ru_ru": "Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BATTLEMAGE_ARMGUARDS/geometry.steve.json",
+      "hash": "6c2be0a989a3fc26ad57c7fc81231a907e40073741f77c63d890514a40bc51c1"
+    },
+    "geometry.alex.json": {
+      "path": "BATTLEMAGE_ARMGUARDS/geometry.alex.json",
+      "hash": "f7c075b15f49ff1aa04c7a8e75ebffa3d8f1bf400451dde75fe58174ba7b0862"
+    },
+    "texture.png": {
+      "path": "BATTLEMAGE_ARMGUARDS/texture.png",
+      "hash": "275416daa1a6e511fdd76be9689eb70bf8231c4760665a955b9ae12f6b9bf62d"
+    },
+    "settings.json": {
+      "path": "BATTLEMAGE_ARMGUARDS/settings.json",
+      "hash": "612e104501c098d70f90a3a582cbbfee378ac7eaa820fb91f8fdc3777f0ea418"
+    }
+  }
+}

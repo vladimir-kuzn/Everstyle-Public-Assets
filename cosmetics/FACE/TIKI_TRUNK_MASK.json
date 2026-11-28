@@ -1,0 +1,44 @@
+{
+  "id": "TIKI_TRUNK_MASK",
+  "slot": "FACE",
+  "names": {
+    "en_us": "Tiki Trunk Mask",
+    "ru_ru": "Маска Тики"
+  },
+  "categories": "FACE",
+  "attribution": {
+    "original_name": "Gear - Tiki Trunk Mask",
+    "creator": "capellastudio",
+    "source_url": "https://blockbenchworkshop.com/model/capellastudio/gear-tiki-trunk-mask",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    },
+    "notice": {
+      "en_us": "The listing description additionally says “Free for commercial use, but not for resale!!”.",
+      "ru_ru": "В описании страницы дополнительно указано «Free for commercial use, but not for resale!!»."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "TIKI_TRUNK_MASK/geometry.steve.json",
+      "hash": "b1c0c5e7f0c78181576f840bd5d6d9f1271ddf070873dd9211cfbd7d90df4cd8"
+    },
+    "texture.png": {
+      "path": "TIKI_TRUNK_MASK/texture.png",
+      "hash": "5857c7dd6499d59b4562573b6c7496d0dea3f58c203f60440a27f45913cb122e"
+    },
+    "skin_mask.steve.png": {
+      "path": "TIKI_TRUNK_MASK/skin_mask.steve.png",
+      "hash": "22014df5d228f6727c2dfa88614d5be60ec311c78ba5540a8fc3e24194448a6b"
+    },
+    "settings.json": {
+      "path": "TIKI_TRUNK_MASK/settings.json",
+      "hash": "73dfbff210360a389aa7f439850be9fc2d41a2cd5ff833f4cf70cc61e2ff4bf8"
+    }
+  }
+}

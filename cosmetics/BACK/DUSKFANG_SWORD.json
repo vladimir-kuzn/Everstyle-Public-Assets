@@ -1,0 +1,32 @@
+{
+  "id": "DUSKFANG_SWORD",
+  "slot": "BACK",
+  "names": {
+    "en_us": "Duskfang Sword",
+    "ru_ru": "Меч Темного клыка"
+  },
+  "categories": "BACK",
+  "attribution": {
+    "original_name": "Duskfang Sword",
+    "creator": "yair",
+    "source_url": "https://blockbenchworkshop.com/model/yair/duskfang-sword",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "DUSKFANG_SWORD/geometry.steve.json",
+      "hash": "d4227c6d3d8f6b274f7ce62cd11d9e667c99983a4d3a22b5e65217b7fb03d1d5"
+    },
+    "texture.png": {
+      "path": "DUSKFANG_SWORD/texture.png",
+      "hash": "64022df595d10999a0dc56adb8685f1f7bae84d11f428b2add1ba0f7de630a66"
+    }
+  }
+}

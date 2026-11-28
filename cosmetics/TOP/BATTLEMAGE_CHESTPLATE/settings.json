@@ -1,0 +1,13 @@
+[
+  {
+    "type": "ARMOR_HANDLING",
+    "id": "BATTLEMAGE_CHESTPLATE",
+    "enabled": true,
+    "data": {
+      "head": false,
+      "arms": false,
+      "body": true,
+      "legs": false
+    }
+  }
+]

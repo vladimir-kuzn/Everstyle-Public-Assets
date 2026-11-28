@@ -1,0 +1,40 @@
+{
+  "id": "BARBOSSA_HAT",
+  "slot": "HAT",
+  "names": {
+    "en_us": "Barbossa's Hat",
+    "ru_ru": "Шляпа Барбоссы"
+  },
+  "categories": "HAT",
+  "attribution": {
+    "original_name": "Barbossa's Hat",
+    "creator": "iexogen",
+    "source_url": "https://blockbenchworkshop.com/model/iexogen/barbossa-s-hat",
+    "license": {
+      "id": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "changes": {
+      "en_us": "Adapted as an Everstyle cosmetic asset.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+    }
+  },
+  "resources": {
+    "geometry.steve.json": {
+      "path": "BARBOSSA_HAT/geometry.steve.json",
+      "hash": "443ad9933d60bed82de88ee066cfe2da1b122f6a201093572a7a8a4c32b528a9"
+    },
+    "settings.json": {
+      "path": "BARBOSSA_HAT/settings.json",
+      "hash": "6ceefc3d79d0ded6e375ff6be0b01b01fdf76288be7c34f29cff2156a1211ac9"
+    },
+    "texture.png": {
+      "path": "BARBOSSA_HAT/texture.png",
+      "hash": "f7ee1ad42dded00665a360b3ed72b12684c1996fb1d9ee7120c2876a5cf20683"
+    },
+    "skin_mask.steve.png": {
+      "path": "BARBOSSA_HAT/skin_mask.steve.png",
+      "hash": "5a65293847a37cfbf4037b9fa8523c4ce18edd6113fe468218dc9a3f023255ec"
+    }
+  }
+}
