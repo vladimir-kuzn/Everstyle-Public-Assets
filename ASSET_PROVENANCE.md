@@ -8,13 +8,12 @@
 
 ## Каталог источников
 
-Всего **24 косметических предмета**. **CC-BY-4.0: 15**, **CC-BY-NC-4.0: 6**, **CC-BY-SA-4.0: 3**.
+Всего **23 косметических предмета**. **CC-BY-4.0: 14**, **CC-BY-NC-4.0: 6**, **CC-BY-SA-4.0: 3**.
 
 | Ассет | Исходная модель | Автор | Лицензия | Изменения |
 | --- | --- | --- | --- | --- |
 | [Очки археолога](cosmetics/ARCHEOLOGY_GOGGLES/manifest.json) | [Archeology Goggle](https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle) | @fukuda1320 | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Адаптировано в качестве косметического ассета Everstyle. |
 | [Очки археолога (на лбу)](cosmetics/ARCHEOLOGY_GOGGLES_RAISED/manifest.json) | [Archeology Goggle](https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle) | @fukuda1320 | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Адаптировано для Everstyle в виде варианта с поднятыми очками. |
-| [Шляпа Барбоссы](cosmetics/BARBOSSA_HAT/manifest.json) | [Barbossa's Hat](https://blockbenchworkshop.com/model/iexogen/barbossa-s-hat) | @iexogen | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Адаптировано в качестве косметического ассета Everstyle. |
 | [Наручи боевого мага](cosmetics/BATTLEMAGE_ARMGUARDS/manifest.json) | [Battlemage Armor](https://blockbenchworkshop.com/model/eanncrod/battlemage-armor) | @eanncrod | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы. |
 | [Комплект Доспехов боевого мага](cosmetics/BATTLEMAGE_ARMOR/manifest.json) | [Battlemage Armor](https://blockbenchworkshop.com/model/eanncrod/battlemage-armor) | @eanncrod | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы. |
 | [Сапоги боевого мага](cosmetics/BATTLEMAGE_BOOTS/manifest.json) | [Battlemage Armor](https://blockbenchworkshop.com/model/eanncrod/battlemage-armor) | @eanncrod | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Адаптировано для Everstyle; комплект брони разделён на отдельные косметические предметы. |

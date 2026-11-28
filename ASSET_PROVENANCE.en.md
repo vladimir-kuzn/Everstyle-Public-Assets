@@ -8,13 +8,12 @@ License details reflect the original source listings. The license shown by a lis
 
 ## Source register
 
-**24 cosmetic assets**. **CC-BY-4.0: 15**, **CC-BY-NC-4.0: 6**, **CC-BY-SA-4.0: 3**.
+**23 cosmetic assets**. **CC-BY-4.0: 14**, **CC-BY-NC-4.0: 6**, **CC-BY-SA-4.0: 3**.
 
 | Asset | Original model | Creator | License | Changes |
 | --- | --- | --- | --- | --- |
 | [Archaeology Goggles](cosmetics/ARCHEOLOGY_GOGGLES/manifest.json) | [Archeology Goggle](https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle) | @fukuda1320 | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Adapted as an Everstyle cosmetic asset. |
 | [Archaeology Goggles (Raised)](cosmetics/ARCHEOLOGY_GOGGLES_RAISED/manifest.json) | [Archeology Goggle](https://blockbenchworkshop.com/model/fukuda1320/archeology-goggle) | @fukuda1320 | [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Adapted for Everstyle as a raised-goggles variant. |
-| [Barbossa's Hat](cosmetics/BARBOSSA_HAT/manifest.json) | [Barbossa's Hat](https://blockbenchworkshop.com/model/iexogen/barbossa-s-hat) | @iexogen | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Adapted as an Everstyle cosmetic asset. |
 | [Battlemage Arm Guards](cosmetics/BATTLEMAGE_ARMGUARDS/manifest.json) | [Battlemage Armor](https://blockbenchworkshop.com/model/eanncrod/battlemage-armor) | @eanncrod | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Adapted for Everstyle; the armor set was split into individual cosmetic pieces. |
 | [Set of Battlemage Armor](cosmetics/BATTLEMAGE_ARMOR/manifest.json) | [Battlemage Armor](https://blockbenchworkshop.com/model/eanncrod/battlemage-armor) | @eanncrod | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Adapted for Everstyle; the armor set was split into individual cosmetic pieces. |
 | [Battlemage Boots](cosmetics/BATTLEMAGE_BOOTS/manifest.json) | [Battlemage Armor](https://blockbenchworkshop.com/model/eanncrod/battlemage-armor) | @eanncrod | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Adapted for Everstyle; the armor set was split into individual cosmetic pieces. |
