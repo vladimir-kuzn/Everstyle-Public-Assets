@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_ARMOR",
-  "slot": "FULL_BODY",
+  "type": "FULL_BODY",
   "names": {
     "en_us": "Set of Battlemage Armor",
     "ru_ru": "Комплект Доспехов боевого мага"
   },
-  "category": "OUTERWEAR",
   "rarity": "LEGENDARY",
   "attribution": {
     "original_name": "Battlemage Armor",

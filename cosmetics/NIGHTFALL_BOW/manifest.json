@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "NIGHTFALL_BOW",
-  "slot": "BACK",
+  "type": "BACK",
   "names": {
     "en_us": "Nightfall Bow",
     "ru_ru": "Сумеречный лук"
   },
-  "category": "BACK",
   "rarity": "EPIC",
   "attribution": {
     "original_name": "Nightfall Bow",

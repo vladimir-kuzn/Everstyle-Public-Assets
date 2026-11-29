@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "WOVEN_STRAW_HAT",
-  "slot": "HAT",
+  "type": "HAT",
   "names": {
     "en_us": "Woven Straw Hat",
     "ru_ru": "Плетеная соломенная шляпа"
   },
-  "category": "HAT",
   "rarity": "COMMON",
   "attribution": {
     "original_name": "Straw Hat",

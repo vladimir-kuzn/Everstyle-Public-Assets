@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_BOOTS",
-  "slot": "SHOES",
+  "type": "SHOES",
   "names": {
     "en_us": "Battlemage Boots",
     "ru_ru": "Сапоги боевого мага"
   },
-  "category": "SHOES",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Battlemage Armor",

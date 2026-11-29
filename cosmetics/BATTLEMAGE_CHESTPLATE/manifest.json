@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_CHESTPLATE",
-  "slot": "TOP",
+  "type": "TOP",
   "names": {
     "en_us": "Battlemage Chest Armor",
     "ru_ru": "Нагрудник боевого мага"
   },
-  "category": "TOP",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Battlemage Armor",

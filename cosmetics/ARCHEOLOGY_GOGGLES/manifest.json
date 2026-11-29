@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "ARCHEOLOGY_GOGGLES",
-  "slot": "FACE",
+  "type": "FACE",
   "names": {
     "en_us": "Archaeology Goggles",
     "ru_ru": "Очки археолога"
   },
-  "category": "FACE",
   "rarity": "UNCOMMON",
   "attribution": {
     "original_name": "Archeology Goggle",

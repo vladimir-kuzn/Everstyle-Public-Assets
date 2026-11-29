@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_HAT",
-  "slot": "HAT",
+  "type": "HAT",
   "names": {
     "en_us": "Battlemage Hat",
     "ru_ru": "Шляпа боевого мага"
   },
-  "category": "HAT",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Battlemage Armor",

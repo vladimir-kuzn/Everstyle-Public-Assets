@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_WAISTGUARD",
-  "slot": "SKIRT",
+  "type": "SKIRT",
   "names": {
     "en_us": "Battlemage Waistguard",
     "ru_ru": "Поясная броня боевого мага"
   },
-  "category": "PANTS",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Battlemage Armor",

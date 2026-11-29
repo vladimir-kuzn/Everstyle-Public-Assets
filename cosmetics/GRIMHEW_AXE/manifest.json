@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "GRIMHEW_AXE",
-  "slot": "BACK",
+  "type": "BACK",
   "names": {
     "en_us": "Grimhew Axe",
     "ru_ru": "Топор Гримхью"
   },
-  "category": "BACK",
   "rarity": "EPIC",
   "attribution": {
     "original_name": "Grimhew Axe",

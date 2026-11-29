@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_ARMGUARDS",
-  "slot": "ARMS",
+  "type": "ARMS",
   "names": {
     "en_us": "Battlemage Arm Guards",
     "ru_ru": "Наручи боевого мага"
   },
-  "category": "ARMS",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Battlemage Armor",

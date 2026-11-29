@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BATTLEMAGE_LEGGINGS",
-  "slot": "PANTS",
+  "type": "PANTS",
   "names": {
     "en_us": "Battlemage Leg Guards",
     "ru_ru": "Поножи боевого мага"
   },
-  "category": "PANTS",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Battlemage Armor",

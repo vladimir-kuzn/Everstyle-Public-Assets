@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "RED_MUSHROOM_HAT",
-  "slot": "HAT",
+  "type": "HAT",
   "names": {
     "en_us": "Red Mushroom Hat",
     "ru_ru": "Красная грибная шляпа"
   },
-  "category": "HAT",
   "rarity": "UNCOMMON",
   "attribution": {
     "original_name": "Red Mushroom Hat (Cosmetic)",

@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "TIKI_TRUNK_MASK",
-  "slot": "FACE",
+  "type": "FACE",
   "names": {
     "en_us": "Tiki Trunk Mask",
     "ru_ru": "Маска Тики"
   },
-  "category": "FACE",
   "rarity": "RARE",
   "attribution": {
     "original_name": "Gear - Tiki Trunk Mask",

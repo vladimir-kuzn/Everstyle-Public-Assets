@@ -25,7 +25,7 @@ def make_document(items: list[tuple[Path, dict]], lang: str) -> str:
     lines = [
         "# Происхождение ассетов и права на использование" if ru else "# Asset provenance and reuse permissions",
         "",
-        "[English](ASSET_PROVENANCE.en.md)" if ru else "[Русский](ASSET_PROVENANCE.md)",
+        "[English](ASSET_PROVENANCE.md)" if ru else "[Русский](ASSET_PROVENANCE.ru.md)",
         "",
         (
             "> **Документ генерируется автоматически.** Источник данных — поля `attribution` в JSON-манифестах. "
@@ -93,7 +93,7 @@ def make_document(items: list[tuple[Path, dict]], lang: str) -> str:
             "- Общая лицензия на всю коллекцию **не назначена**: применяйте условия конкретного ассета и проверяйте отдельные компоненты с иными правообладателями.",
             "",
             "Полные тексты лицензий приведены по ссылкам в таблице. "
-            "См. [правила внесения изменений](CONTRIBUTING.md) и [описание манифестов](docs/ASSET_FORMAT.md).",
+            "См. [правила внесения изменений](CONTRIBUTING.ru.md) и [описание манифестов](docs/ASSET_FORMAT.ru.md).",
         ]
     else:
         lines += [
@@ -103,7 +103,7 @@ def make_document(items: list[tuple[Path, dict]], lang: str) -> str:
             "- There is **no blanket license** for the whole collection. Apply the terms of each asset and verify any components with separate rightsholders.",
             "",
             "Full license texts are linked in the table. "
-            "See the [contribution guidelines](CONTRIBUTING.en.md) and [manifest format](docs/ASSET_FORMAT.en.md).",
+            "See the [contribution guidelines](CONTRIBUTING.md) and [manifest format](docs/ASSET_FORMAT.md).",
         ]
     return "\n".join(lines).rstrip() + "\n"
 
@@ -126,7 +126,7 @@ def main() -> int:
         return 1
 
     stale = []
-    for lang, name in [('ru_ru', 'ASSET_PROVENANCE.md'), ('en_us', 'ASSET_PROVENANCE.en.md')]:
+    for lang, name in [('ru_ru', 'ASSET_PROVENANCE.ru.md'), ('en_us', 'ASSET_PROVENANCE.md')]:
         expected = make_document(items, lang)
         path = ROOT / name
         if args.check:

@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "ARCHEOLOGY_GOGGLES_RAISED",
-  "slot": "FACE",
+  "type": "FACE",
   "names": {
     "en_us": "Archaeology Goggles (Raised)",
     "ru_ru": "Очки археолога (на лбу)"
   },
-  "category": "FACE",
   "rarity": "UNCOMMON",
   "attribution": {
     "original_name": "Archeology Goggle",

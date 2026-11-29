@@ -1,86 +1,86 @@
 # Everstyle Public Collection
 
-[English](README.en.md)
+[Русский](README.ru.md)
 
-Публичная коллекция косметических ассетов для **Everstyle** — клиентского мода для Minecraft: Java Edition.
+A public collection of cosmetic assets for **Everstyle**, a client-side mod for Minecraft: Java Edition.
 
-Здесь хранятся **ассеты**, а не исходный код мода, ресурс-пак Minecraft или отдельное приложение. Коллекция предназначена для загрузчика ассетов, совместимого с её структурой.
+This repository contains **assets**, not the mod's source code, a Minecraft resource pack, or a standalone application. The collection is intended for an asset loader compatible with its layout.
 
-> **Авторские права:** У ассетов разные правообладатели и лицензии. Для каждого предмета указаны оригинальная работа, автор, ссылка на источник и условия использования. См. [реестр происхождения ассетов](ASSET_PROVENANCE.md).
+> **Copyright:** Assets have different creators and licenses. Each cosmetic manifest documents the original work, creator, source link, and reuse terms. See the [asset provenance register](ASSET_PROVENANCE.md).
 
-## Содержимое
+## Contents
 
-| Тип | Слоты экипировки | Количество |
+| Type | Equipment slots | Count |
 | --- | --- | ---: |
-| Косметика | `ARMS`, `BACK`, `FACE`, `FULL_BODY`, `HAT`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP` | 24 |
-| Эмоции | — | 0 |
+| Cosmetics | `ARMS`, `BACK`, `FACE`, `FULL_BODY`, `HAT`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP` | 23 |
+| Emotes | — | 0 |
 
-## Структура репозитория
+## Repository layout
 
 ```text
 cosmetics/
   WOVEN_STRAW_HAT/
-    manifest.json               # Манифест ассета
+    manifest.json               # Asset manifest
     geometry.steve.json         # Bedrock Geometry
     texture.png
     skin_mask.steve.png
-emotes/                         # Пока нет опубликованных эмоций
+emotes/                         # No published emotes yet
 docs/
-  ASSET_FORMAT.md                # Описание формата ассетов
-  ASSET_FORMAT.en.md
+  ASSET_FORMAT.md                # Asset format documentation (English)
+  ASSET_FORMAT.ru.md             # Asset format documentation (Russian)
 tools/
-  validate_collection.py        # Проверка манифестов и ресурсов
-  generate_provenance.py        # Генерация реестров авторства и лицензий
+  validate_collection.py        # Manifest and resource validation
+  generate_provenance.py        # Bilingual attribution register generator
 ```
 
-Каждый предмет хранится в собственной директории с файлом `manifest.json`. Манифест содержит версию схемы, идентификатор, слот и локализованные названия; для публичной косметики также обязательны категория и сведения об авторстве. Загрузчик обнаруживает ресурсы по установленным именам; перечислять пути и вычислять контрольные суммы не требуется.
+Each item lives in its own directory with a `manifest.json`. The manifest contains the schema version, identifier, asset type, and localized names; public cosmetics also require attribution. The loader discovers resources by their canonical names; no resource paths or checksums need to be listed.
 
-Подробнее: [формат ассетов](docs/ASSET_FORMAT.md).
+See the [asset format documentation](docs/ASSET_FORMAT.md).
 
-## Установка
+## Installation
 
-Скопируйте директории `cosmetics/` и `emotes/` из корня репозитория в `config/everstyle/collection/` экземпляра Minecraft с Everstyle. Если пустая директория `emotes/` отсутствует в архиве, создайте её. Документацию и инструменты копировать не нужно. Нажмите "Обновить" в гардеробе мода.
+Copy the `cosmetics/` and `emotes/` directories from the repository root into `config/everstyle/collection/` in your Minecraft instance with Everstyle installed. Create an empty `emotes/` directory if the archive omits it. Documentation and tools are not needed. Press "Refresh" in the mod's wardrobe.
 
-## Форматы ресурсов
+## Resource formats
 
-- **Bedrock Geometry `1.12.0`** — `geometry.steve.json` и, при необходимости, `geometry.alex.json`.
+- **Bedrock Geometry `1.12.0`** — `geometry.steve.json` and, when needed, `geometry.alex.json`.
 - **Bedrock Animation `1.8.0`** — `animations.json`.
-- **PNG** — текстуры, маски скина и другие изображения.
-- **JSON** — манифесты с необязательными настройками и вариантами.
+- **PNG** — textures, skin masks, and other images.
+- **JSON** — manifests with optional settings and variants.
 
-Также поддерживаются Bedrock Particle JSON `1.10.0` и звуки OGG. Не каждый предмет использует все перечисленные ресурсы; загрузчик обнаруживает их по каноническим именам.
+Bedrock Particle JSON `1.10.0` and OGG sounds are also supported. Not every item uses every resource type; the loader discovers them by canonical filenames.
 
-## Проверка коллекции
+## Validate the collection
 
-Требуется Python 3.10 или новее. Сторонние зависимости не нужны.
+Requires Python 3.10 or newer; no third-party dependencies.
 
 ```bash
 python3 tools/validate_collection.py
 ```
 
-По умолчанию валидатор проверяет обе ветки коллекции (`cosmetics/` и `emotes/`), схему манифестов, идентификаторы, слоты, категории, структуру ресурсов и сведения об авторстве опубликованной косметики. Та же проверка запускается в GitHub Actions.
+By default the validator checks both collection branches (`cosmetics/` and `emotes/`), manifest schema, identifiers, types, resource layout, and published cosmetic attribution. GitHub Actions runs the same command.
 
-После изменения авторства или лицензии обновите русскую и английскую версии реестра:
+After updating author or license metadata, regenerate both attribution registers:
 
 ```bash
 python3 tools/generate_provenance.py
 ```
 
-В CI дополнительно проверяется, что обе версии реестра актуальны (`python3 tools/generate_provenance.py --check`).
+CI also checks that both generated files are current (`python3 tools/generate_provenance.py --check`).
 
-## Как предложить новый ассет
+## Contributing assets
 
-1. Создать директорию `cosmetics/<ID>/` или `emotes/<ID>/`.
-2. Добавить `manifest.json` с идентификатором, совпадающим с именем директории, и подходящим слотом.
-3. Разместить ресурсы под каноническими именами согласно документации формата.
-4. Проверить отображение в Blockbench и Everstyle, в том числе модели Steve и Alex, если они предусмотрены.
-5. Для публикуемой косметики заполнить `category` и поле `attribution` в манифесте (автор, исходная работа, ссылка, лицензия и изменения).
-6. Сгенерировать [реестр происхождения](ASSET_PROVENANCE.md), запустить валидатор и создать pull request.
+1. Create a directory at `cosmetics/<ID>/` or `emotes/<ID>/`.
+2. Add `manifest.json` with an identifier matching the directory name and the appropriate type.
+3. Place resources under their canonical filenames as described in the format documentation.
+4. Test the item in Blockbench and Everstyle, including Steve and Alex models where applicable.
+5. For published cosmetics, fill in the manifest `attribution` field (creator, original work, source, license, and changes).
+6. Regenerate the [asset provenance register](ASSET_PROVENANCE.md), run the validator, and open a pull request.
 
-Подробные требования: [CONTRIBUTING.md](CONTRIBUTING.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for submission requirements.
 
-## Авторские права и лицензии
+## Copyright and licensing
 
-**Единая лицензия на все ассеты не установлена.** В манифестах записаны лицензии, опубликованные на исходных страницах. Условие **CC BY-NC 4.0** ограничивает коммерческое использование, а **CC BY-SA 4.0** предъявляет требования к распространению адаптаций. Одного указания автора недостаточно, если использование выходит за рамки разрешённого лицензией. См. [реестр происхождения](ASSET_PROVENANCE.md).
+**There is no blanket license for all assets.** Manifests document the licenses displayed on the original source listings. **CC BY-NC 4.0** restricts commercial use and **CC BY-SA 4.0** imposes conditions on sharing adaptations. Attribution alone does not grant permissions beyond the license. See the [provenance register](ASSET_PROVENANCE.md).
 
-Everstyle — независимый проект, не связанный с Mojang или Microsoft. Minecraft — товарный знак соответствующих правообладателей.
+Everstyle is independent and is not affiliated with Mojang or Microsoft. Minecraft is a trademark of its respective owners.

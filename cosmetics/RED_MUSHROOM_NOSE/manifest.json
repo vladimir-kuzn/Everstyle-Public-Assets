@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "RED_MUSHROOM_NOSE",
-  "slot": "FACE",
+  "type": "FACE",
   "names": {
     "en_us": "Red Mushroom Nose",
     "ru_ru": "Красный грибной нос"
   },
-  "category": "FACE",
   "rarity": "COMMON",
   "attribution": {
     "original_name": "Red Mushroom Nose (Cosmetic)",

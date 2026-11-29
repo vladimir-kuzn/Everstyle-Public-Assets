@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "MUSHROOM_BACK",
-  "slot": "BACK",
+  "type": "BACK",
   "names": {
     "en_us": "Shelf Mushrooms",
     "ru_ru": "Грибы на спине"
   },
-  "category": "BACK",
   "rarity": "RARE",
   "attribution": {
     "original_name": "The Shelf Mushroom Backwear (Cosmetic)",

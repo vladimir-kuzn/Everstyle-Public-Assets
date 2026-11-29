@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BROWN_MUSHROOM_SHOULDER_PADS",
-  "slot": "SHOULDERS",
+  "type": "SHOULDERS",
   "names": {
     "en_us": "Brown Mushroom Shoulder Pads",
     "ru_ru": "Коричневые грибные наплечники"
   },
-  "category": "SHOULDERS",
   "rarity": "UNCOMMON",
   "attribution": {
     "original_name": "Brown Mushroom Shoulder Pads (Cosmetic)",

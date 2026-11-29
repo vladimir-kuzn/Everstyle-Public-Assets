@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "VOIDPIERCER_SPEAR",
-  "slot": "BACK",
+  "type": "BACK",
   "names": {
     "en_us": "Voidpiercer Spear",
     "ru_ru": "Пронзающее пустоту копье"
   },
-  "category": "BACK",
   "rarity": "EPIC",
   "attribution": {
     "original_name": "Voidpiercer Spear",

@@ -1,12 +1,12 @@
-# Формат ассетов Everstyle Public Collection
+# Everstyle Public Collection asset format
 
-[English](ASSET_FORMAT.en.md)
+[Русский](ASSET_FORMAT.ru.md)
 
-Здесь описаны соглашения по хранению ресурсов, используемые в текущей коллекции. Это **не полная спецификация форматов Minecraft Bedrock** и не гарантия, что рендерер поддерживает все возможные их возможности.
+This page describes the resource conventions used in the current collection. It is **not a complete Minecraft Bedrock format specification** or a guarantee that the renderer supports every possible feature.
 
-## Манифесты
+## Manifests
 
-Каждый ассет хранится в директории с манифестом `manifest.json`. Корень репозитория соответствует содержимому `config/everstyle/collection/`:
+Each asset lives in a directory containing a `manifest.json`. The repository root corresponds to the contents of `config/everstyle/collection/`:
 
 ```text
 cosmetics/
@@ -24,30 +24,28 @@ emotes/
       dance.ogg
 ```
 
-| Поле | Назначение |
+| Field | Purpose |
 | --- | --- |
-| `schemaVersion` | Обязательное целое число JSON `1` |
-| `id` | Обязательный стабильный идентификатор, точно совпадающий с именем директории |
-| `slot` | Обязательный слот экипировки; для эмоций — `EMOTE`, для косметики — другой допустимый слот |
-| `names` | Обязательный объект локализованных названий, например `en_us` и `ru_ru` |
-| `category` | Одиночный ID категории; необязателен для мода, обязателен для публичной косметики |
-| `rarity` | Необязательная строка редкости, например `RARE` |
-| `settings` | Необязательный массив настроек поведения |
-| `variants` | Необязательный упорядоченный массив вариантов (1–5) |
-| `attribution` | Обязательные для публикуемой косметики сведения об авторе, источнике, лицензии и изменениях |
+| `schemaVersion` | Required JSON integer `1` |
+| `id` | Required stable identifier exactly matching the directory name |
+| `type` | Required AssetType ID, determines equipment slot and catalog category |
+| `names` | Required object of localized names, for example `en_us` and `ru_ru` |
+| `rarity` | Optional rarity string, such as `RARE` |
+| `settings` | Optional behavior settings array |
+| `variants` | Optional ordered variant array (1–5) |
+| `attribution` | Creator, source, license, and changes; required for published cosmetics |
 
-Пример манифеста косметики:
+Example cosmetic manifest:
 
 ```json
 {
   "schemaVersion": 1,
   "id": "WOVEN_STRAW_HAT",
-  "slot": "HAT",
+  "type": "HAT",
   "names": {
     "en_us": "Woven Straw Hat",
     "ru_ru": "Плетеная соломенная шляпа"
   },
-  "category": "HAT",
   "attribution": {
     "original_name": "Straw Hat",
     "creator": "alexander",
@@ -64,31 +62,31 @@ emotes/
 }
 ```
 
-ID ассетов уникальны в обеих ветках. ID и имена вариантов соответствуют шаблону `[A-Za-z0-9][A-Za-z0-9_-]{0,127}` с учётом регистра. Внутренний ID базовой косметики и эмоции — `ID`, варианта косметики — `ID#variant`.
+Asset IDs are unique across both branches. Asset IDs and variant names match `[A-Za-z0-9][A-Za-z0-9_-]{0,127}` and are case-sensitive. The logical ID of a base cosmetic or an emote is `ID`; a cosmetic variant uses `ID#variant`.
 
-Ресурсы обнаруживаются по каноническим именам внутри директории ассета; поля `resources` и `categories` не допускаются, контрольные суммы не нужны. Символические ссылки и выход за пределы директории запрещены.
+Resources are discovered by canonical filenames inside the asset directory; the manifest rejects `resources`, `slot`, `category`, and `categories`, and checksums are not needed. Symbolic links and paths outside the asset directory are forbidden.
 
-**Атрибуция:** объект `attribution` обязателен для публикуемых косметических ассетов. `original_name` — точное имя первоисточника, `creator` — публичное имя автора, `source_url` — исходная страница. В `license.id` указывается SPDX-идентификатор (например, `CC-BY-4.0`), в `license.url` — полный текст лицензии. `changes.en_us` и `changes.ru_ru` фиксируют, что было изменено при адаптации; при необходимости можно добавить локализованный `notice` с оговорками источника.
+**Attribution:** `attribution` is required for published cosmetics. `original_name` is the source listing title, `creator` is the author handle, and `source_url` is the original page. `license.id` is the SPDX identifier (for example, `CC-BY-4.0`); `license.url` links to the full license text. `changes.en_us` and `changes.ru_ru` describe the adaptation. An optional localized `notice` can document additional source-page restrictions or ambiguity.
 
-**Генерация реестра:** `python3 tools/generate_provenance.py` создаёт оба `ASSET_PROVENANCE*.md` из манифестов косметики; `--check` проверяет их актуальность. Программа не обращается к внешним сайтам. Для отображения сведений в моде используется тот же объект `attribution`.
+**Generate provenance:** `python3 tools/generate_provenance.py` creates both `ASSET_PROVENANCE*.md` documents from cosmetic manifests; `--check` verifies that they are up to date. The generator does not fetch remote websites. The mod can show the same `attribution` object in its UI.
 
-## Ресурсы
+## Resources
 
-| Файл | Назначение |
+| File | Purpose |
 | --- | --- |
-| `geometry.steve.json` | Обязательная геометрия Bedrock `1.12.0` |
-| `geometry.alex.json` | Необязательная геометрия Alex |
-| `texture.png` | Базовая текстура; косметика требует её или текстуры вариантов, эмоция может обходиться без текстуры |
-| `emissive.png` | Необязательная светящаяся текстура |
-| `skin_mask.MODEL.png`, `skin_mask.MODEL.SIDE.png` | Маски скина: MODEL — steve/alex, SIDE — left/right/front/back |
-| `animations.json` | Bedrock Animation `1.8.0` с проектными triggers; обязателен для эмоций |
-| `variants/NAME/texture.png`, `variants/NAME/emissive.png` | Текстура варианта косметики и необязательная emissive-текстура |
-| `particles/*.particle.json`, `particles/*.png` | Bedrock Particle JSON `1.10.0` и текстуры |
-| `sounds/sound_definitions.json`, `sounds/*.ogg` | Определения и файлы звуков |
+| `geometry.steve.json` | Required Bedrock Geometry `1.12.0` |
+| `geometry.alex.json` | Optional Alex geometry |
+| `texture.png` | Base texture; cosmetics require this or variant textures, emotes may omit it |
+| `emissive.png` | Optional emissive texture |
+| `skin_mask.MODEL.png`, `skin_mask.MODEL.SIDE.png` | Skin masks: MODEL is steve/alex, SIDE is left/right/front/back |
+| `animations.json` | Bedrock Animation `1.8.0` with project-specific triggers; required for emotes |
+| `variants/NAME/texture.png`, `variants/NAME/emissive.png` | Cosmetic variant texture and optional emissive texture |
+| `particles/*.particle.json`, `particles/*.png` | Bedrock Particle JSON `1.10.0` and textures |
+| `sounds/sound_definitions.json`, `sounds/*.ogg` | Sound definitions and audio files |
 
-Партиклы и звуки лежат непосредственно в соответствующих директориях. Пути в определениях звуков должны соответствовать логическим путям от корня ассета (например, `sounds/dance`). Для отдельной текстуры партикла используйте `particles/spark` или `particles/spark.png`; при отсутствии отдельной обнаруженной текстуры используется активный атлас, в том числе выбранный вариант.
+Particle and sound files are direct children of their respective directories. Sound definitions use logical paths relative to the asset root (for example, `sounds/dance`). For a separate particle texture, use `particles/spark` or `particles/spark.png`; if no separate texture is discovered, the active atlas, including the selected variant, is used.
 
-Без `manifest.variants` косметике необходима корневая `texture.png`; корневая `emissive.png` необязательна, а директория `variants/` запрещена. При наличии `manifest.variants` объявляются от одного до пяти уникальных ID, точно совпадающих с директориями вариантов. Каждый вариант содержит собственную `texture.png` и необязательную `emissive.png`; корневые PNG запрещены. Первая запись — вариант по умолчанию. Необязательный цвет — строка HEX RGB `#RRGGBB`. Эмоции не поддерживают варианты текстур. Отдельный `settings.json` и настройка `VARIANTS` не принимаются.
+Without `manifest.variants`, cosmetics require root `texture.png`, may use root `emissive.png`, and must not contain a `variants/` directory. With `manifest.variants`, declare one to five unique IDs exactly matching the variant directories. Each variant contains its own `texture.png` and optional `emissive.png`; root PNGs are forbidden. The first entry is the default. Optional color is a HEX RGB string `#RRGGBB`. Emotes do not support texture variants. Standalone `settings.json` and the old `VARIANTS` setting are rejected.
 
 ```json
 {
@@ -99,25 +97,59 @@ ID ассетов уникальны в обеих ветках. ID и имен�
 }
 ```
 
-## Слоты и категории
+## Asset types
 
-Слот определяет место экипировки, категория — раздел каталога. Допустимые слоты косметики: `ACCESSORY`, `ARMS`, `BACK`, `EARS`, `EFFECT`, `FACE`, `FULL_BODY`, `HAT`, `HEAD`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP`, `WINGS`.
+The case-sensitive `type` field is required. Cosmetic types:  `ACCESSORY`, `ARMS`, `BACK`, `EARS`, `EFFECT`, `FACE`, `FULL_BODY`, `HAIR`, `HAT`, `HEAD`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP`, `WINGS`.
 
-Допустимые ID категорий: `ADVANCED`, `ARMS`, `BACK`, `BASIC`, `DANCE`, `EARS`, `FACE`, `HAIR`, `HAT`, `HEAD`, `MOVEMENT`, `OUTERWEAR`, `PANTS`, `PARTICLES`, `PETS`, `SHOES`, `SHOULDERS`, `TOP`, `WINGS`. Регистр значим; категория не обязана совпадать со слотом (например, `"slot": "SKIRT"` и `"category": "PANTS"`).
+Emote types: `EMOTE_BASIC`, `EMOTE_ADVANCED`, `EMOTE_DANCE`, `EMOTE_MOVEMENT`.
 
-Если категория не задана, мод выбирает её по слоту; для эмоций по умолчанию используется `BASIC`.
+The asset type (`AssetType`) determines the technical equipment slot
+(`CosmeticSlot`) and catalog category (`CatalogCategory`). The slot governs
+equipment and compatibility, while the category determines the subcategory in
+the sidebar of the main Cosmetics or Emotes wardrobe tab where the asset
+appears. Subcategories are generated automatically from the loaded collection;
+empty categories are not displayed. Selecting a subcategory scrolls the shared
+list to its section rather than filtering the list.
 
-## Контрольный список
+The table lists all supported types and their default English subcategory
+labels. The section label may be changed through `categories[].displayName`
+in `catalog.json`, but an asset's category cannot be overridden.
 
-- `schemaVersion` равен 1, `id` совпадает с именем директории и уникален в коллекции.
-- Все JSON-файлы корректны.
-- Ресурсы находятся внутри папки своего ассета.
-- Все обязательные ресурсы присутствуют под каноническими именами, символических ссылок нет.
-- Геометрия корректно отображается на Steve и Alex, если предусмотрены обе модели.
-- UV-стороны, pivots, вложенные bones и анимации соответствуют исходной модели.
-- Партиклы и звуки (если используются) работают как в игре, так и в превью.
-- В `attribution` указаны первоисточник, автор, лицензия и изменения; условия распространения проверены перед публикацией.
+| Asset type | Equipment slot | Category ID | Wardrobe tab | Subcategory |
+|---|---|---|---|---|
+| `ACCESSORY` | `ACCESSORY` | `TOP` | Cosmetics | Top |
+| `ARMS` | `ARMS` | `ARMS` | Cosmetics | Arms |
+| `BACK` | `BACK` | `BACK` | Cosmetics | Back |
+| `EARS` | `EARS` | `EARS` | Cosmetics | Ears |
+| `EFFECT` | `EFFECT` | `PARTICLES` | Cosmetics | Particles |
+| `FACE` | `FACE` | `FACE` | Cosmetics | Face |
+| `FULL_BODY` | `FULL_BODY` | `OUTERWEAR` | Cosmetics | Outerwear |
+| `HAIR` | `HEAD` | `HAIR` | Cosmetics | Hair |
+| `HAT` | `HAT` | `HAT` | Cosmetics | Hat |
+| `HEAD` | `HEAD` | `HEAD` | Cosmetics | Head |
+| `PANTS` | `PANTS` | `PANTS` | Cosmetics | Pants |
+| `PET` | `PET` | `PETS` | Cosmetics | Pets |
+| `SHOES` | `SHOES` | `SHOES` | Cosmetics | Shoes |
+| `SHOULDERS` | `SHOULDERS` | `SHOULDERS` | Cosmetics | Shoulders |
+| `SKIRT` | `SKIRT` | `PANTS` | Cosmetics | Pants |
+| `TOP` | `TOP` | `TOP` | Cosmetics | Top |
+| `WINGS` | `WINGS` | `WINGS` | Cosmetics | Wings |
+| `EMOTE_BASIC` | `EMOTE` | `BASIC` | Emotes | Simple |
+| `EMOTE_ADVANCED` | `EMOTE` | `ADVANCED` | Emotes | Advanced |
+| `EMOTE_DANCE` | `EMOTE` | `DANCE` | Emotes | Dances |
+| `EMOTE_MOVEMENT` | `EMOTE` | `MOVEMENT` | Emotes | Movement |
 
-Проверка обеих веток по умолчанию: `python3 tools/validate_collection.py`. Контроль актуальности реестра: `python3 tools/generate_provenance.py --check`.
+## Validation checklist
 
-См. также [правила участия](../CONTRIBUTING.md) и [реестр происхождения](../ASSET_PROVENANCE.md).
+- `schemaVersion` is 1, and `id` matches the directory name and is globally unique.
+- All JSON files parse successfully.
+- Resource paths stay within their asset directory.
+- Required resources exist under canonical filenames; no symbolic links are present.
+- Geometry renders correctly on Steve and Alex where both models are provided.
+- UV faces, pivots, nested bones, and animations match the source model.
+- Particles and audio, where applicable, work both in-game and in previews.
+- The `attribution` object records the source, creator, license, and changes; redistribution terms are checked before publication.
+
+Validate both branches by default: `python3 tools/validate_collection.py`. Check generated provenance with `python3 tools/generate_provenance.py --check`.
+
+See also [contribution guidelines](../CONTRIBUTING.md) and the [provenance register](../ASSET_PROVENANCE.md).

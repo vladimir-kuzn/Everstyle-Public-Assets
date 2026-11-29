@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "BROWN_MUSHROOM_BOXING_GLOVES",
-  "slot": "ARMS",
+  "type": "ARMS",
   "names": {
     "en_us": "Brown Mushroom Boxing Gloves",
     "ru_ru": "Коричневые грибные боксёрские перчатки"
   },
-  "category": "ARMS",
   "rarity": "UNCOMMON",
   "attribution": {
     "original_name": "Brown Mushroom Boxing Gloves (Cosmetic)",

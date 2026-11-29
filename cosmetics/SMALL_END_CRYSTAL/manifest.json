@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "SMALL_END_CRYSTAL",
-  "slot": "PET",
+  "type": "PET",
   "names": {
     "en_us": "Small End Crystal",
     "ru_ru": "Маленький кристалл Энда"
   },
-  "category": "PETS",
   "rarity": "EPIC",
   "attribution": {
     "original_name": "Small End Crystal",

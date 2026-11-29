@@ -21,8 +21,8 @@ class CollectionValidationTest(unittest.TestCase):
         folder.mkdir(parents=True)
         data = {
             "schemaVersion": 1, "id": identifier,
-            "slot": "HAT" if group == "cosmetics" else "EMOTE",
-            "names": {"en_us": "Test"}, "category": "HAT" if group == "cosmetics" else "BASIC",
+            "type": "HAT" if group == "cosmetics" else "EMOTE_BASIC",
+            "names": {"en_us": "Test"},
             "attribution": {
                 "original_name": "Test", "creator": "Test",
                 "source_url": "https://example.com/model",
@@ -126,10 +126,24 @@ class CollectionValidationTest(unittest.TestCase):
 
     def test_legacy_manifest_fields_rejected(self):
         folder, data = self.asset()
-        for key in ("resources", "categories"):
+        for key in ("resources", "slot", "category", "categories"):
             with self.subTest(key=key):
                 self.write(folder, dict(data, **{key: {}}))
-                self.result(1, "resources and categories are not supported")
+                self.result(1, f"unsupported manifest field: {key}")
+
+    def test_type_is_required_and_matches_branch(self):
+        folder, data = self.asset()
+        for invalid in (None, [], "hat", "EMOTE_DANCE", "UNKNOWN"):
+            with self.subTest(invalid=invalid):
+                self.write(folder, dict(data, type=invalid))
+                self.result(1, "invalid type for cosmetics/")
+        self.write(folder, dict(data, type="HAIR"))
+        self.result(0)
+        emote, data = self.asset("DANCE", "emotes")
+        self.write(emote, dict(data, type="HAT"))
+        self.result(1, "invalid type for emotes/")
+        self.write(emote, dict(data, type="EMOTE_DANCE"))
+        self.result(0)
 
     def test_old_sibling_layout_rejected(self):
         folder = self.root / "cosmetics" / "HAT"

@@ -18,14 +18,11 @@ ROOT_RESOURCES = frozenset({
     "texture.png", "emissive.png",
 })
 
-# Everstyle CatalogCategory.fromId and CosmeticSlot.fromId use exact enum IDs.
-CATEGORIES = frozenset(
-    "ADVANCED ARMS BACK BASIC DANCE EARS FACE HAIR HAT HEAD MOVEMENT OUTERWEAR "
-    "PANTS PARTICLES PETS SHOES SHOULDERS TOP WINGS".split()
+# Exact IDs from the mod's AssetType enum.
+COSMETIC_TYPES = frozenset(
+    "ACCESSORY ARMS BACK EARS EFFECT FACE FULL_BODY HAIR HAT HEAD PANTS PET SHOES SHOULDERS SKIRT TOP WINGS".split()
 )
-COSMETIC_SLOTS = frozenset(
-    "ACCESSORY ARMS BACK EARS EFFECT FACE FULL_BODY HAT HEAD PANTS PET SHOES SHOULDERS SKIRT TOP WINGS".split()
-)
+EMOTE_TYPES = frozenset("EMOTE_BASIC EMOTE_ADVANCED EMOTE_DANCE EMOTE_MOVEMENT".split())
 
 LICENSE_URLS = {
     "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
@@ -219,19 +216,17 @@ def validate(root: Path) -> int:
                 errors.append(f"{prefix}: schemaVersion must be integer 1")
             if data.get("id") != asset_id:
                 errors.append(f"{prefix}: id must match {asset_id!r}")
-            if "resources" in data or "categories" in data:
-                errors.append(f"{prefix}: resources and categories are not supported; use canonical files and category")
-            slot = data.get("slot")
-            if not isinstance(slot, str) or (slot not in COSMETIC_SLOTS if group == "cosmetics" else slot != "EMOTE"):
-                errors.append(f"{prefix}: invalid slot for {group}/: {slot!r}")
+            for obsolete in ("resources", "slot", "category", "categories"):
+                if obsolete in data:
+                    errors.append(f"{prefix}: unsupported manifest field: {obsolete}")
+            asset_type = data.get("type")
+            if not isinstance(asset_type, str) or asset_type not in (
+                    COSMETIC_TYPES if group == "cosmetics" else EMOTE_TYPES):
+                errors.append(f"{prefix}: invalid type for {group}/: {asset_type!r}")
             names = data.get("names")
             if (not isinstance(names, dict) or not names
                     or any(not isinstance(value, str) or not value.strip() for value in names.values())):
                 errors.append(f"{prefix}: names must be a nonempty object of nonempty strings")
-            if group == "cosmetics" or "category" in data:
-                category = data.get("category")
-                if not isinstance(category, str) or category not in CATEGORIES:
-                    errors.append(f"{prefix}: invalid category {category!r}")
             if "rarity" in data and not isinstance(data["rarity"], str):
                 errors.append(f"{prefix}: rarity must be a string")
             if group == "cosmetics" or "attribution" in data:

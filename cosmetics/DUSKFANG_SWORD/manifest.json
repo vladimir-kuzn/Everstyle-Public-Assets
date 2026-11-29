@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "DUSKFANG_SWORD",
-  "slot": "BACK",
+  "type": "BACK",
   "names": {
     "en_us": "Duskfang Sword",
     "ru_ru": "Меч Темного клыка"
   },
-  "category": "BACK",
   "rarity": "EPIC",
   "attribution": {
     "original_name": "Duskfang Sword",

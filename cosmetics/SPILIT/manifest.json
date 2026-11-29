@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "SPILIT",
-  "slot": "PET",
+  "type": "PET",
   "names": {
     "en_us": "Spilit",
     "ru_ru": "Спилит"
   },
-  "category": "PETS",
   "rarity": "LEGENDARY",
   "attribution": {
     "original_name": "Spilit",
