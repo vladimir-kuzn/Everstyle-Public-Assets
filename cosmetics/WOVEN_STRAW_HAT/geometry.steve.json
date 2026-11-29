@@ -23,15 +23,15 @@
 				{
 					"name": "hat",
 					"parent": "head",
-					"pivot": [0, 32, 0]
+					"pivot": [0, 30.3, 0]
 				},
 				{
 					"name": "crown",
 					"parent": "hat",
-					"pivot": [0, 32, 0],
+					"pivot": [0, 30.3, 0],
 					"cubes": [
 						{
-							"origin": [-4.2, 32.16, -4.2],
+							"origin": [-4.2, 30.3, -4.2],
 							"size": [8.4, 2.8, 8.4],
 							"uv": {
 								"north": {"uv": [11, 12], "uv_size": [6, 2]},
@@ -47,10 +47,10 @@
 				{
 					"name": "brim",
 					"parent": "hat",
-					"pivot": [0, 32, 0],
+					"pivot": [0, 30.3, 0],
 					"cubes": [
 						{
-							"origin": [-7.35, 32.125, -7.35],
+							"origin": [-7.35, 30.3, -7.35],
 							"size": [14.7, 0, 14.7],
 							"uv": {
 								"north": {"uv": [0, 0], "uv_size": [11, 0]},

@@ -17,8 +17,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "changes": {
-      "en_us": "Adapted as an Everstyle cosmetic asset.",
-      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle."
+      "en_us": "Adapted as an Everstyle cosmetic asset and adjusted to fit the player's head.",
+      "ru_ru": "Адаптировано в качестве косметического ассета Everstyle и изменено положение модели для посадки на голову игрока."
     }
   },
   "settings": [
