@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate bilingual attribution registers from cosmetic manifests (stdlib only).
+"""Generate bilingual attribution registers and README asset counts from cosmetic manifests.
 
 No network requests are made. Keep source and license details in the manifests.
 """
@@ -12,7 +12,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from validate_collection import COSMETIC_TYPES
+
 ROOT = Path(__file__).resolve().parent.parent
+COUNTS_START = "<!-- BEGIN GENERATED ASSET COUNTS -->"
+COUNTS_END = "<!-- END GENERATED ASSET COUNTS -->"
 
 
 def cell(value: str) -> str:
@@ -108,9 +112,23 @@ def make_document(items: list[tuple[Path, dict]], lang: str) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def update_readme(source: str, counts: Counter[str], lang: str) -> str:
+    before, start, rest = source.partition(COUNTS_START)
+    current, end, after = rest.partition(COUNTS_END)
+    if not start or not end or source.count(COUNTS_START) != 1 or source.count(COUNTS_END) != 1:
+        raise ValueError("expected one ordered pair of generated asset count markers")
+
+    header = "| Тип ассета | Количество |" if lang == "ru_ru" else "| Asset type | Count |"
+    lines = ["", "", header, "| --- | ---: |"]
+    for asset_type in sorted(COSMETIC_TYPES, key=lambda asset_type: (-counts[asset_type], asset_type)):
+        lines.append(f"| `{asset_type}` | {counts[asset_type]} |")
+    newline = "\r\n" if current.startswith("\r\n") else "\n"
+    return before + start + newline.join([*lines, "", ""]) + end + after
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Fail if either generated Markdown file is out of date")
+    parser.add_argument("--check", action="store_true", help="Fail if a register or README asset table is out of date")
     args = parser.parse_args()
 
     items = []
@@ -120,26 +138,41 @@ def main() -> int:
         if not isinstance(data.get('attribution'), dict):
             print(f"ERROR: Missing attribution in {manifest.relative_to(ROOT)}", file=sys.stderr)
             return 1
+        asset_type = data.get("type")
+        if not isinstance(asset_type, str) or asset_type not in COSMETIC_TYPES:
+            print(f"ERROR: Invalid asset type in {manifest.relative_to(ROOT)}: {asset_type!r}", file=sys.stderr)
+            return 1
 
     if not items:
         print('ERROR: No cosmetic manifests found', file=sys.stderr)
         return 1
 
-    stale = []
-    for lang, name in [('ru_ru', 'ASSET_PROVENANCE.ru.md'), ('en_us', 'ASSET_PROVENANCE.md')]:
+    counts = Counter(data["type"] for _, data in items)
+    changes = {}
+    for lang, suffix in [("ru_ru", ".ru"), ("en_us", "")]:
+        readme = ROOT / f"README{suffix}.md"
+        try:
+            source = readme.read_bytes().decode("utf-8")
+            expected = update_readme(source, counts, lang)
+        except (OSError, ValueError) as exc:
+            print(f"ERROR: {readme.name}: {exc}", file=sys.stderr)
+            return 1
+        if source != expected:
+            changes[readme] = expected
+
+        register = ROOT / f"ASSET_PROVENANCE{suffix}.md"
         expected = make_document(items, lang)
-        path = ROOT / name
-        if args.check:
-            if not path.exists() or path.read_text(encoding='utf-8') != expected:
-                stale.append(name)
-        elif not path.exists() or path.read_text(encoding='utf-8') != expected:
-            path.write_text(expected, encoding='utf-8')
-            print(f"Updated {name}")
-    if stale:
-        print('ERROR: Outdated generated provenance: ' + ', '.join(stale), file=sys.stderr)
+        if not register.exists() or register.read_text(encoding="utf-8") != expected:
+            changes[register] = expected
+
+    if args.check and changes:
+        print("ERROR: Outdated generated content: " + ", ".join(path.name for path in changes), file=sys.stderr)
         print('Run: python3 tools/generate_provenance.py', file=sys.stderr)
         return 1
-    print(f"Provenance documents {'are up to date' if args.check else 'generated'} ({len(items)} assets).")
+    for path, expected in changes.items():
+        path.write_bytes(expected.encode("utf-8"))
+        print(f"Updated {path.name}")
+    print(f"Asset registers and README counts {'are up to date' if args.check else 'generated'} ({len(items)} assets).")
     return 0
 
 

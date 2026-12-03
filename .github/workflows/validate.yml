@@ -26,5 +26,5 @@ jobs:
       - name: Validate collection
         run: python3 tools/validate_collection.py
 
-      - name: Check asset provenance
+      - name: Check asset provenance and README counts
         run: python3 tools/generate_provenance.py --check

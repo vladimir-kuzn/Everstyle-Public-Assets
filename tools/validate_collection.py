@@ -22,7 +22,6 @@ ROOT_RESOURCES = frozenset({
 COSMETIC_TYPES = frozenset(
     "ACCESSORY ARMS BACK EARS EFFECT FACE FULL_BODY HAIR HAT HEAD PANTS PET SHOES SHOULDERS SKIRT TOP WINGS".split()
 )
-EMOTE_TYPES = frozenset("EMOTE_BASIC EMOTE_ADVANCED EMOTE_DANCE EMOTE_MOVEMENT".split())
 
 LICENSE_URLS = {
     "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
@@ -125,9 +124,7 @@ def is_resource_directory(parts: tuple[str, ...]) -> bool:
 def validate(root: Path) -> int:
     errors: list[str] = []
     warnings: list[str] = []
-    counts = {"cosmetics": 0, "emotes": 0}
-    seen_ids: set[str] = set()
-    json_count = resources_count = 0
+    manifest_count = json_count = resources_count = 0
 
     def label(path: Path) -> str:
         return path.relative_to(root).as_posix()
@@ -172,131 +169,116 @@ def validate(root: Path) -> int:
                         errors.append(f"Invalid JSON {label(path)}: {exc}")
         return resources, documents
 
-    for group in counts:
-        group_dir = root / group
-        if group_dir.is_symlink():
-            errors.append(f"{group}/: symbolic links are forbidden")
+    cosmetics_dir = root / "cosmetics"
+    assets = []
+    if cosmetics_dir.is_symlink():
+        errors.append("cosmetics/: symbolic links are forbidden")
+    elif not cosmetics_dir.is_dir():
+        errors.append("Missing or invalid directory: cosmetics/")
+    else:
+        assets = sorted(cosmetics_dir.iterdir())
+
+    for asset in assets:
+        if asset.is_symlink():
+            errors.append(f"{label(asset)}: symbolic links are forbidden")
             continue
-        if not group_dir.exists() and group == "emotes":
-            continue  # Git does not track empty directories.
-        if not group_dir.is_dir():
-            errors.append(f"Missing or invalid directory: {group}/")
+        if not asset.is_dir():
+            if asset.suffix == ".json":
+                errors.append(f"{label(asset)}: manifests must be inside an asset directory")
+            else:
+                warnings.append(f"Ignored file: {label(asset)}")
             continue
+        manifest = asset / "manifest.json"
+        prefix = label(manifest)
+        asset_id = asset.name
+        if not IDENTIFIER.fullmatch(asset_id):
+            errors.append(f"{label(asset)}: invalid asset ID")
 
-        for asset in sorted(group_dir.iterdir()):
-            if asset.is_symlink():
-                errors.append(f"{label(asset)}: symbolic links are forbidden")
-                continue
-            if not asset.is_dir():
-                if asset.suffix == ".json":
-                    errors.append(f"{label(asset)}: manifests must be inside an asset directory")
-                else:
-                    warnings.append(f"Ignored file: {label(asset)}")
-                continue
-            manifest = asset / "manifest.json"
-            prefix = label(manifest)
-            asset_id = asset.name
-            if not IDENTIFIER.fullmatch(asset_id):
-                errors.append(f"{label(asset)}: invalid asset ID")
-            if asset_id in seen_ids:
-                errors.append(f"{prefix}: duplicate asset ID {asset_id}")
-            seen_ids.add(asset_id)
+        resources, documents = inspect(asset)
+        if not manifest.is_file() or manifest.is_symlink() or "manifest.json" not in documents:
+            errors.append(f"{prefix}: missing or invalid manifest.json")
+            continue
+        manifest_count += 1
+        resources_count += len(resources)
+        data = documents["manifest.json"]
+        if not isinstance(data, dict):
+            errors.append(f"{prefix}: manifest must be a JSON object")
+            continue
+        if type(data.get("schemaVersion")) is not int or data["schemaVersion"] != 1:
+            errors.append(f"{prefix}: schemaVersion must be integer 1")
+        if data.get("id") != asset_id:
+            errors.append(f"{prefix}: id must match {asset_id!r}")
+        for obsolete in ("resources", "slot", "category", "categories"):
+            if obsolete in data:
+                errors.append(f"{prefix}: unsupported manifest field: {obsolete}")
+        asset_type = data.get("type")
+        if not isinstance(asset_type, str) or asset_type not in COSMETIC_TYPES:
+            errors.append(f"{prefix}: invalid type for cosmetics/: {asset_type!r}")
+        names = data.get("names")
+        if (not isinstance(names, dict) or not names
+                or any(not isinstance(value, str) or not value.strip() for value in names.values())):
+            errors.append(f"{prefix}: names must be a nonempty object of nonempty strings")
+        if "rarity" in data and not isinstance(data["rarity"], str):
+            errors.append(f"{prefix}: rarity must be a string")
+        validate_attribution(data, prefix, errors)
 
-            resources, documents = inspect(asset)
-            if not manifest.is_file() or manifest.is_symlink() or "manifest.json" not in documents:
-                errors.append(f"{prefix}: missing or invalid manifest.json")
-                continue
-            counts[group] += 1
-            resources_count += len(resources)
-            data = documents["manifest.json"]
-            if not isinstance(data, dict):
-                errors.append(f"{prefix}: manifest must be a JSON object")
-                continue
-            if type(data.get("schemaVersion")) is not int or data["schemaVersion"] != 1:
-                errors.append(f"{prefix}: schemaVersion must be integer 1")
-            if data.get("id") != asset_id:
-                errors.append(f"{prefix}: id must match {asset_id!r}")
-            for obsolete in ("resources", "slot", "category", "categories"):
-                if obsolete in data:
-                    errors.append(f"{prefix}: unsupported manifest field: {obsolete}")
-            asset_type = data.get("type")
-            if not isinstance(asset_type, str) or asset_type not in (
-                    COSMETIC_TYPES if group == "cosmetics" else EMOTE_TYPES):
-                errors.append(f"{prefix}: invalid type for {group}/: {asset_type!r}")
-            names = data.get("names")
-            if (not isinstance(names, dict) or not names
-                    or any(not isinstance(value, str) or not value.strip() for value in names.values())):
-                errors.append(f"{prefix}: names must be a nonempty object of nonempty strings")
-            if "rarity" in data and not isinstance(data["rarity"], str):
-                errors.append(f"{prefix}: rarity must be a string")
-            if group == "cosmetics" or "attribution" in data:
-                validate_attribution(data, prefix, errors)
-
-            settings = data.get("settings", [])
-            if not isinstance(settings, list):
-                errors.append(f"{prefix}: manifest.settings must be an array")
+        settings = data.get("settings", [])
+        if not isinstance(settings, list):
+            errors.append(f"{prefix}: manifest.settings must be an array")
+        else:
+            for setting in settings:
+                if not isinstance(setting, dict) or not isinstance(setting.get("type"), str):
+                    errors.append(f"{prefix}: invalid behavior setting")
+                elif setting["type"] == "VARIANTS":
+                    errors.append(f"{prefix}: VARIANTS setting is not supported; use manifest.variants")
+        variant_dir = asset / "variants"
+        has_directory = variant_dir.exists() or variant_dir.is_symlink()
+        directories = {path.name for path in variant_dir.iterdir()
+                       if path.is_dir() and not path.is_symlink()} if variant_dir.is_dir() and not variant_dir.is_symlink() else set()
+        if "geometry.steve.json" not in resources:
+            errors.append(f"{prefix}: missing geometry.steve.json")
+        if "variants" not in data:
+            if has_directory:
+                errors.append(f"{prefix}: variant directories require manifest.variants")
+            if "texture.png" not in resources:
+                errors.append(f"{prefix}: cosmetic requires texture.png")
+        else:
+            if "texture.png" in resources or "emissive.png" in resources:
+                errors.append(f"{prefix}: named variants cannot use root texture.png or emissive.png")
+            variants = data["variants"]
+            choices = set()
+            if not isinstance(variants, list) or not variants:
+                errors.append(f"{prefix}: manifest.variants must be a nonempty array")
             else:
-                for setting in settings:
-                    if not isinstance(setting, dict) or not isinstance(setting.get("type"), str):
-                        errors.append(f"{prefix}: invalid behavior setting")
-                    elif setting["type"] == "VARIANTS":
-                        errors.append(f"{prefix}: VARIANTS setting is not supported; use manifest.variants")
-            variant_dir = asset / "variants"
-            has_directory = variant_dir.exists() or variant_dir.is_symlink()
-            directories = {path.name for path in variant_dir.iterdir()
-                           if path.is_dir() and not path.is_symlink()} if variant_dir.is_dir() and not variant_dir.is_symlink() else set()
-            if "geometry.steve.json" not in resources:
-                errors.append(f"{prefix}: missing geometry.steve.json")
-            if group == "emotes":
-                if "variants" in data or has_directory:
-                    errors.append(f"{prefix}: emotes do not support texture variants")
-                if "animations.json" not in resources:
-                    errors.append(f"{prefix}: missing animations.json")
-                if "emissive.png" in resources and "texture.png" not in resources:
-                    errors.append(f"{prefix}: emissive prop requires texture.png")
-            elif "variants" not in data:
-                if has_directory:
-                    errors.append(f"{prefix}: variant directories require manifest.variants")
-                if "texture.png" not in resources:
-                    errors.append(f"{prefix}: cosmetic requires texture.png")
-            else:
-                if "texture.png" in resources or "emissive.png" in resources:
-                    errors.append(f"{prefix}: named variants cannot use root texture.png or emissive.png")
-                variants = data["variants"]
-                choices = set()
-                if not isinstance(variants, list) or not variants:
-                    errors.append(f"{prefix}: manifest.variants must be a nonempty array")
-                else:
-                    if len(variants) > 5:
-                        errors.append(f"{prefix}: asset variant limit exceeded (maximum 5)")
-                    for variant in variants:
-                        name = variant.get("id") if isinstance(variant, dict) else None
-                        if not isinstance(name, str) or not IDENTIFIER.fullmatch(name):
-                            errors.append(f"{prefix}: invalid variant ID {name!r}")
-                            continue
-                        if name in choices:
-                            errors.append(f"{prefix}: duplicate variant ID {name}")
-                        choices.add(name)
-                        if "color" in variant and (not isinstance(variant["color"], str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", variant["color"])):
-                            errors.append(f"{prefix}: invalid variant color {name}")
-                        if f"variants/{name}/texture.png" not in resources:
-                            errors.append(f"{prefix}: missing texture for configured variant {name!r}")
-                    if choices != directories:
-                        errors.append(f"{prefix}: variant directories must exactly match manifest.variants")
-            if len(resources) > 1024:
-                errors.append(f"{prefix}: asset resource budget exceeded")
+                if len(variants) > 5:
+                    errors.append(f"{prefix}: asset variant limit exceeded (maximum 5)")
+                for variant in variants:
+                    name = variant.get("id") if isinstance(variant, dict) else None
+                    if not isinstance(name, str) or not IDENTIFIER.fullmatch(name):
+                        errors.append(f"{prefix}: invalid variant ID {name!r}")
+                        continue
+                    if name in choices:
+                        errors.append(f"{prefix}: duplicate variant ID {name}")
+                    choices.add(name)
+                    if "color" in variant and (not isinstance(variant["color"], str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", variant["color"])):
+                        errors.append(f"{prefix}: invalid variant color {name}")
+                    if f"variants/{name}/texture.png" not in resources:
+                        errors.append(f"{prefix}: missing texture for configured variant {name!r}")
+                if choices != directories:
+                    errors.append(f"{prefix}: variant directories must exactly match manifest.variants")
+        if len(resources) > 1024:
+            errors.append(f"{prefix}: asset resource budget exceeded")
 
-    if sum(counts.values()) == 0:
+    if manifest_count == 0:
         errors.append("Collection contains no valid manifest files")
-    if sum(counts.values()) > 2048 or resources_count > 16384:
+    if manifest_count > 2048 or resources_count > 16384:
         errors.append("Collection asset or resource budget exceeded")
     for warning in warnings:
         print(f"WARNING: {warning}")
     for error in errors:
         print(f"ERROR: {error}", file=sys.stderr)
     print(
-        f"Validated {sum(counts.values())} manifests "
-        f"({counts['cosmetics']} cosmetics, {counts['emotes']} emotes), "
+        f"Validated {manifest_count} cosmetic manifests, "
         f"{resources_count} discovered resources, {json_count} JSON files; "
         f"{len(errors)} error(s), {len(warnings)} warning(s)."
     )

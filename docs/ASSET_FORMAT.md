@@ -14,14 +14,14 @@ cosmetics/
     manifest.json
     geometry.steve.json
     texture.png
-emotes/
-  MY_DANCE/
+  MY_ANIMATED_HAT/
     manifest.json
     geometry.steve.json
+    texture.png
     animations.json
     sounds/
       sound_definitions.json
-      dance.ogg
+      chime.ogg
 ```
 
 | Field | Purpose |
@@ -62,7 +62,7 @@ Example cosmetic manifest:
 }
 ```
 
-Asset IDs are unique across both branches. Asset IDs and variant names match `[A-Za-z0-9][A-Za-z0-9_-]{0,127}` and are case-sensitive. The logical ID of a base cosmetic or an emote is `ID`; a cosmetic variant uses `ID#variant`.
+Asset IDs are unique within the collection. Asset IDs and variant names match `[A-Za-z0-9][A-Za-z0-9_-]{0,127}` and are case-sensitive. The logical ID of a base cosmetic is `ID`; a cosmetic variant uses `ID#variant`.
 
 Resources are discovered by canonical filenames inside the asset directory; the manifest rejects `resources`, `slot`, `category`, and `categories`, and checksums are not needed. Symbolic links and paths outside the asset directory are forbidden.
 
@@ -76,17 +76,17 @@ Resources are discovered by canonical filenames inside the asset directory; the 
 | --- | --- |
 | `geometry.steve.json` | Required Bedrock Geometry `1.12.0` |
 | `geometry.alex.json` | Optional Alex geometry |
-| `texture.png` | Base texture; cosmetics require this or variant textures, emotes may omit it |
+| `texture.png` | Base texture, required for cosmetics without variants |
 | `emissive.png` | Optional emissive texture |
 | `skin_mask.MODEL.png`, `skin_mask.MODEL.SIDE.png` | Skin masks: MODEL is steve/alex, SIDE is left/right/front/back |
-| `animations.json` | Bedrock Animation `1.8.0` with project-specific triggers; required for emotes |
+| `animations.json` | Optional Bedrock Animation `1.8.0` with project-specific triggers |
 | `variants/NAME/texture.png`, `variants/NAME/emissive.png` | Cosmetic variant texture and optional emissive texture |
 | `particles/*.particle.json`, `particles/*.png` | Bedrock Particle JSON `1.10.0` and textures |
 | `sounds/sound_definitions.json`, `sounds/*.ogg` | Sound definitions and audio files |
 
-Particle and sound files are direct children of their respective directories. Sound definitions use logical paths relative to the asset root (for example, `sounds/dance`). For a separate particle texture, use `particles/spark` or `particles/spark.png`; if no separate texture is discovered, the active atlas, including the selected variant, is used.
+Particle and sound files are direct children of their respective directories. Sound definitions use logical paths relative to the asset root (for example, `sounds/chime`). For a separate particle texture, use `particles/spark` or `particles/spark.png`; if no separate texture is discovered, the active atlas, including the selected variant, is used.
 
-Without `manifest.variants`, cosmetics require root `texture.png`, may use root `emissive.png`, and must not contain a `variants/` directory. With `manifest.variants`, declare one to five unique IDs exactly matching the variant directories. Each variant contains its own `texture.png` and optional `emissive.png`; root PNGs are forbidden. The first entry is the default. Optional color is a HEX RGB string `#RRGGBB`. Emotes do not support texture variants. Standalone `settings.json` and the old `VARIANTS` setting are rejected.
+Without `manifest.variants`, cosmetics require root `texture.png`, may use root `emissive.png`, and must not contain a `variants/` directory. With `manifest.variants`, declare one to five unique IDs exactly matching the variant directories. Each variant contains its own `texture.png` and optional `emissive.png`; root PNGs are forbidden. The first entry is the default. Optional color is a HEX RGB string `#RRGGBB`. Standalone `settings.json` and the old `VARIANTS` setting are rejected.
 
 ```json
 {
@@ -101,12 +101,10 @@ Without `manifest.variants`, cosmetics require root `texture.png`, may use root 
 
 The case-sensitive `type` field is required. Cosmetic types:  `ACCESSORY`, `ARMS`, `BACK`, `EARS`, `EFFECT`, `FACE`, `FULL_BODY`, `HAIR`, `HAT`, `HEAD`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP`, `WINGS`.
 
-Emote types: `EMOTE_BASIC`, `EMOTE_ADVANCED`, `EMOTE_DANCE`, `EMOTE_MOVEMENT`.
-
 The asset type (`AssetType`) determines the technical equipment slot
 (`CosmeticSlot`) and catalog category (`CatalogCategory`). The slot governs
 equipment and compatibility, while the category determines the subcategory in
-the sidebar of the main Cosmetics or Emotes wardrobe tab where the asset
+the sidebar of the Cosmetics wardrobe tab where the asset
 appears. Subcategories are generated automatically from the loaded collection;
 empty categories are not displayed. Selecting a subcategory scrolls the shared
 list to its section rather than filtering the list.
@@ -134,10 +132,6 @@ in `catalog.json`, but an asset's category cannot be overridden.
 | `SKIRT` | `SKIRT` | `PANTS` | Cosmetics | Pants |
 | `TOP` | `TOP` | `TOP` | Cosmetics | Top |
 | `WINGS` | `WINGS` | `WINGS` | Cosmetics | Wings |
-| `EMOTE_BASIC` | `EMOTE` | `BASIC` | Emotes | Simple |
-| `EMOTE_ADVANCED` | `EMOTE` | `ADVANCED` | Emotes | Advanced |
-| `EMOTE_DANCE` | `EMOTE` | `DANCE` | Emotes | Dances |
-| `EMOTE_MOVEMENT` | `EMOTE` | `MOVEMENT` | Emotes | Movement |
 
 ## Validation checklist
 
@@ -150,6 +144,6 @@ in `catalog.json`, but an asset's category cannot be overridden.
 - Particles and audio, where applicable, work both in-game and in previews.
 - The `attribution` object records the source, creator, license, and changes; redistribution terms are checked before publication.
 
-Validate both branches by default: `python3 tools/validate_collection.py`. Check generated provenance with `python3 tools/generate_provenance.py --check`.
+To validate the collection, run `python3 tools/validate_collection.py`. Check generated provenance with `python3 tools/generate_provenance.py --check`.
 
 See also [contribution guidelines](../CONTRIBUTING.md) and the [provenance register](../ASSET_PROVENANCE.md).

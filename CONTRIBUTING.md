@@ -13,11 +13,11 @@ Contributions are welcome **only for assets that contributors have the right to 
 
 ## File organization
 
-- Cosmetic manifest: `cosmetics/<ID>/manifest.json`; emote manifest: `emotes/<ID>/manifest.json`.
+- Place each manifest at `cosmetics/<ID>/manifest.json`.
 - Store all item resources inside its directory under canonical filenames.
 - Prefer stable `UPPER_SNAKE_CASE` IDs. Asset IDs and variant names match `[A-Za-z0-9][A-Za-z0-9_-]{0,127}` and are case-sensitive.
-- IDs are globally unique across both branches; the directory name exactly matches `id`.
-- Do not rename published IDs: saved outfits and emote wheels use them.
+- Each ID is unique within the collection and exactly matches its directory name.
+- Keep published IDs stable because saved outfits reference them.
 - Published cosmetics require `type` and `attribution`.
 - Include the manifest and required resources in the same pull request. Symbolic links are forbidden.
 
@@ -25,7 +25,7 @@ See the [asset format documentation](docs/ASSET_FORMAT.md) for field and resourc
 
 ## Validation
 
-Checksums are not needed: resources are discovered by their canonical filenames. Validate both collection branches and refresh the automatically generated cosmetic attribution registers:
+Checksums are not needed: resources are discovered by their canonical filenames. Validate the collection and refresh the generated attribution registers and README tables:
 
 ```bash
 python3 tools/validate_collection.py

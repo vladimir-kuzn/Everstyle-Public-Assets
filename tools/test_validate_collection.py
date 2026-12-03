@@ -16,12 +16,12 @@ class CollectionValidationTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "cosmetics").mkdir()
 
-    def asset(self, identifier="HAT_TEST", group="cosmetics"):
-        folder = self.root / group / identifier
+    def asset(self, identifier="HAT_TEST"):
+        folder = self.root / "cosmetics" / identifier
         folder.mkdir(parents=True)
         data = {
             "schemaVersion": 1, "id": identifier,
-            "type": "HAT" if group == "cosmetics" else "EMOTE_BASIC",
+            "type": "HAT",
             "names": {"en_us": "Test"},
             "attribution": {
                 "original_name": "Test", "creator": "Test",
@@ -32,10 +32,7 @@ class CollectionValidationTest(unittest.TestCase):
         }
         self.write(folder, data)
         (folder / "geometry.steve.json").write_text("{}")
-        if group == "cosmetics":
-            (folder / "texture.png").write_bytes(b"fixture")
-        else:
-            (folder / "animations.json").write_text("{}")
+        (folder / "texture.png").write_bytes(b"fixture")
         return folder, data
 
     @staticmethod
@@ -48,11 +45,12 @@ class CollectionValidationTest(unittest.TestCase):
             self.assertEqual(validate(self.root), expected, stdout.getvalue() + stderr.getvalue())
         self.assertIn(diagnostic, stdout.getvalue() + stderr.getvalue())
 
-    def test_cosmetics_only_and_emotes_discovered(self):
+    def test_only_cosmetics_are_discovered(self):
         self.asset()
-        self.result(0, "1 cosmetics, 0 emotes")
-        self.asset("DANCE", "emotes")
-        self.result(0, "1 cosmetics, 1 emotes")
+        legacy_asset = self.root / "emotes" / "DANCE"
+        legacy_asset.mkdir(parents=True)
+        (legacy_asset / "manifest.json").write_text("{}")
+        self.result(0, "Validated 1 cosmetic manifests")
 
     def test_named_variants_require_manifest(self):
         folder, data = self.asset()
@@ -118,12 +116,6 @@ class CollectionValidationTest(unittest.TestCase):
         self.write(folder, dict(data, settings=[{"type": "VARIANTS", "enabled": False, "data": {}}]))
         self.result(1, "VARIANTS setting is not supported")
 
-    def test_emotes_cannot_declare_variants(self):
-        self.asset()
-        folder, data = self.asset("DANCE", "emotes")
-        self.write(folder, dict(data, variants=[{"id": "blue"}]))
-        self.result(1, "emotes do not support texture variants")
-
     def test_legacy_manifest_fields_rejected(self):
         folder, data = self.asset()
         for key in ("resources", "slot", "category", "categories"):
@@ -131,18 +123,13 @@ class CollectionValidationTest(unittest.TestCase):
                 self.write(folder, dict(data, **{key: {}}))
                 self.result(1, f"unsupported manifest field: {key}")
 
-    def test_type_is_required_and_matches_branch(self):
+    def test_type_is_required_and_matches_cosmetic_types(self):
         folder, data = self.asset()
         for invalid in (None, [], "hat", "EMOTE_DANCE", "UNKNOWN"):
             with self.subTest(invalid=invalid):
                 self.write(folder, dict(data, type=invalid))
                 self.result(1, "invalid type for cosmetics/")
         self.write(folder, dict(data, type="HAIR"))
-        self.result(0)
-        emote, data = self.asset("DANCE", "emotes")
-        self.write(emote, dict(data, type="HAT"))
-        self.result(1, "invalid type for emotes/")
-        self.write(emote, dict(data, type="EMOTE_DANCE"))
         self.result(0)
 
     def test_old_sibling_layout_rejected(self):
@@ -160,21 +147,13 @@ class CollectionValidationTest(unittest.TestCase):
         self.write(folder, dict(data, id="OTHER"))
         self.result(1, "id must match")
 
-    def test_duplicate_id_across_branches(self):
-        self.asset("SAME")
-        self.asset("SAME", "emotes")
-        self.result(1, "duplicate asset ID")
-
     def test_required_resources(self):
         folder, _ = self.asset()
         (folder / "geometry.steve.json").unlink()
         self.result(1, "missing geometry.steve.json")
-
-    def test_emotes_require_animations(self):
-        self.asset()
-        folder, _ = self.asset("DANCE", "emotes")
-        (folder / "animations.json").unlink()
-        self.result(1, "missing animations.json")
+        (folder / "geometry.steve.json").write_text("{}")
+        (folder / "texture.png").unlink()
+        self.result(1, "cosmetic requires texture.png")
 
     def test_symlink_resource_rejected(self):
         folder, _ = self.asset()

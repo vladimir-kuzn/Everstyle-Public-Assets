@@ -10,10 +10,29 @@ This repository contains **assets**, not the mod's source code, a Minecraft reso
 
 ## Contents
 
-| Type | Equipment slots | Count |
-| --- | --- | ---: |
-| Cosmetics | `ARMS`, `BACK`, `FACE`, `FULL_BODY`, `HAT`, `PANTS`, `PET`, `SHOES`, `SHOULDERS`, `SKIRT`, `TOP` | 23 |
-| Emotes | — | 0 |
+<!-- BEGIN GENERATED ASSET COUNTS -->
+
+| Asset type | Count |
+| --- | ---: |
+| `BACK` | 5 |
+| `FACE` | 4 |
+| `HAT` | 3 |
+| `ARMS` | 2 |
+| `PET` | 2 |
+| `SHOES` | 2 |
+| `FULL_BODY` | 1 |
+| `PANTS` | 1 |
+| `SHOULDERS` | 1 |
+| `SKIRT` | 1 |
+| `TOP` | 1 |
+| `ACCESSORY` | 0 |
+| `EARS` | 0 |
+| `EFFECT` | 0 |
+| `HAIR` | 0 |
+| `HEAD` | 0 |
+| `WINGS` | 0 |
+
+<!-- END GENERATED ASSET COUNTS -->
 
 ## Repository layout
 
@@ -24,13 +43,12 @@ cosmetics/
     geometry.steve.json         # Bedrock Geometry
     texture.png
     skin_mask.steve.png
-emotes/                         # No published emotes yet
 docs/
   ASSET_FORMAT.md                # Asset format documentation (English)
   ASSET_FORMAT.ru.md             # Asset format documentation (Russian)
 tools/
   validate_collection.py        # Manifest and resource validation
-  generate_provenance.py        # Bilingual attribution register generator
+  generate_provenance.py        # Attribution register and README table generator
 ```
 
 Each item lives in its own directory with a `manifest.json`. The manifest contains the schema version, identifier, asset type, and localized names; public cosmetics also require attribution. The loader discovers resources by their canonical names; no resource paths or checksums need to be listed.
@@ -39,7 +57,7 @@ See the [asset format documentation](docs/ASSET_FORMAT.md).
 
 ## Installation
 
-Copy the `cosmetics/` and `emotes/` directories from the repository root into `config/everstyle/collection/` in your Minecraft instance with Everstyle installed. Create an empty `emotes/` directory if the archive omits it. Documentation and tools are not needed. Press "Refresh" in the mod's wardrobe.
+Copy the `cosmetics/` directory from the repository root into `config/everstyle/collection/` in your Minecraft instance with Everstyle installed. Documentation and tools are not needed. Press "Refresh" in the mod's wardrobe.
 
 ## Resource formats
 
@@ -58,24 +76,24 @@ Requires Python 3.10 or newer; no third-party dependencies.
 python3 tools/validate_collection.py
 ```
 
-By default the validator checks both collection branches (`cosmetics/` and `emotes/`), manifest schema, identifiers, types, resource layout, and published cosmetic attribution. GitHub Actions runs the same command.
+By default the validator checks manifest schema, identifiers, asset types, resource layout, and attribution under `cosmetics/`. GitHub Actions runs the same command.
 
-After updating author or license metadata, regenerate both attribution registers:
+After changing the collection or its attribution metadata, run this command to regenerate the attribution registers and README tables.
 
 ```bash
 python3 tools/generate_provenance.py
 ```
 
-CI also checks that both generated files are current (`python3 tools/generate_provenance.py --check`).
+CI checks that both registers and both README tables are current (`python3 tools/generate_provenance.py --check`).
 
 ## Contributing assets
 
-1. Create a directory at `cosmetics/<ID>/` or `emotes/<ID>/`.
+1. Create a directory at `cosmetics/<ID>/`.
 2. Add `manifest.json` with an identifier matching the directory name and the appropriate type.
 3. Place resources under their canonical filenames as described in the format documentation.
 4. Test the item in Blockbench and Everstyle, including Steve and Alex models where applicable.
 5. For published cosmetics, fill in the manifest `attribution` field (creator, original work, source, license, and changes).
-6. Regenerate the [asset provenance register](ASSET_PROVENANCE.md), run the validator, and open a pull request.
+6. Regenerate the attribution registers and README tables, run the validator, and open a pull request.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for submission requirements.
 

@@ -20,7 +20,6 @@ from pathlib import Path
 from typing import Any
 
 FACE_NAMES = frozenset({"north", "east", "south", "west", "up", "down"})
-ASSET_DIRS = ("cosmetics", "emotes")
 
 
 def _reject_constant(token: str) -> None:
@@ -131,12 +130,10 @@ def format_json(value: Any, depth: int = 0, parent_key: str = "", current_key: s
 
 
 def geometry_files(root: Path) -> list[Path]:
-    paths: set[Path] = set()
-    for directory in ASSET_DIRS:
-        base = root / directory
-        if base.is_dir():
-            paths.update(path for path in base.rglob("geometry.*.json") if path.is_file())
-    return sorted(paths)
+    cosmetics_dir = root / "cosmetics"
+    if not cosmetics_dir.is_dir():
+        return []
+    return sorted(path for path in cosmetics_dir.rglob("geometry.*.json") if path.is_file())
 
 
 def write_atomically(path: Path, content: str) -> None:
